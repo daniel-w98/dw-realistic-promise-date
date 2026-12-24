@@ -1,16 +1,16 @@
 # Realistic promise dates: test plan
 
-Module `dnw_sale_promise_date` 19.0.1.0.0. Contact: hello@danielwidjojo.dev
+Module `dnw_sale_promise_date` 18.0.1.0.0. Contact: hello@danielwidjojo.dev
 
 ## Scope
-Requirements PRO-01 to PRO-28. Not in scope: online shop, deliveries, late orders list, Odoo 18.
+Requirements PRO-01 to PRO-28. Not in scope: online shop, deliveries, late orders list.
 
 ## Environments
 | Name | Content |
 |---|---|
-| Community 19 | Sales, Inventory, Purchase, Manufacturing, Dropshipping |
-| Enterprise 19 | The same plus Accounting, Barcode, Quality. Rental added for one run |
-| Empty Community 19 | Only the module and what it depends on (automatic tests) |
+| Community 18 | Sales, Inventory, Purchase, Manufacturing, Dropshipping |
+| Enterprise 18 | The same plus Accounting, Barcode, Quality. Rental added for one run |
+| Empty Community 18 | Only the module and what it depends on (automatic tests) |
 | Screens | One Community and one Enterprise demo database, administrator |
 
 ## Test types

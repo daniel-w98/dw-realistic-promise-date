@@ -1,6 +1,6 @@
 # Realistic Promise Dates
 
-`dnw_sale_promise_date`, for Odoo 19 Community and Enterprise.
+`dnw_sale_promise_date`, for Odoo 18 Community and Enterprise.
 
 Odoo promises today plus the product's Customer Lead Time, whatever the stock or the vendor. This module shows on each quote line the earliest day that your stock and purchases support, and why.
 
@@ -32,7 +32,7 @@ It needs the free apps Sales, Inventory and Purchase. Installing changes no Lead
 ## Set up
 
 1. Tick "Track Inventory" on the goods you want to check.
-2. On the Purchase tab of each product, add the vendor and its Lead Time. A Lead Time of 0 means "unknown".
+2. On the Purchase tab of each product, add the vendor and its Delivery Lead Time. A value of 0 means "unknown".
 3. Keep the Expected Arrival of your purchase order lines correct.
 4. Optional, in the Inventory settings, under Advanced Scheduling: "Extra Safety Days for Promise Dates".
 
@@ -48,11 +48,11 @@ A salesperson does not need Inventory or Purchase rights. The reason can name a 
 |---|---|---|
 | In stock | Free stock covers the quantity | today |
 | Arrives 5 January (P00012) | This order or transfer brings enough goods | yes |
-| Vendor needs 23 days | Buying new goods is the fastest way: vendor Lead Time plus Days to Purchase | yes |
+| Vendor needs 23 days | Buying new goods is the fastest way: vendor Delivery Lead Time plus Days to Purchase and Security Lead Time for Purchase | yes |
 | P00012 is overdue, vendor needs 20 days | The late receipt is not trusted, so the vendor time is used | yes |
 | P00012 is overdue | The late receipt is not trusted and there is no vendor time | no |
 | Arrives 5 January | As above, for goods without an order or transfer reference | yes |
-| Vendor time is not set | The vendor has a Lead Time of 0 or less, or the vendor time is over 3,650 days | no |
+| Vendor time is not set | The vendor has a Delivery Lead Time of 0 or less, or the vendor time is over 3,650 days | no |
 | Kept for later orders | The stock is needed by confirmed orders that cannot be replaced | no |
 | Manufactured, not calculated | The product must be manufactured first | no |
 | No supply known | No stock, no incoming goods, no vendor | no |

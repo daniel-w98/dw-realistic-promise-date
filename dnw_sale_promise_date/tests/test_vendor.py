@@ -33,7 +33,7 @@ class TestVendor(PromiseCommon):
         # A buy-to-order line takes nothing from stock.
         product.route_ids = [Command.clear()]
         order = self._quote((product, 100), (product, 100))
-        order.order_line[0].route_ids = route
+        order.order_line[0].route_id = route
         self._assert_line(order.order_line[0], 20, "Vendor needs 20 days")
         self._assert_line(order.order_line[1], 0, "In stock")
 
@@ -122,7 +122,7 @@ class TestVendor(PromiseCommon):
             "name": "Sales only",
             "login": "dnw_sales_only",
             "tz": "UTC",
-            "group_ids": [Command.set([self.env.ref("sales_team.group_sale_salesman").id])],
+            "groups_id": [Command.set([self.env.ref("sales_team.group_sale_salesman").id])],
         })
         self.assertFalse(user.has_group("stock.group_stock_user"))
         self.assertFalse(user.has_group("purchase.group_purchase_user"))

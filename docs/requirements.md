@@ -1,6 +1,6 @@
 # Realistic promise dates: requirements
 
-Module `dnw_sale_promise_date`, version one, Odoo 19. Depends on `sale_stock` and `purchase_stock`.
+Module `dnw_sale_promise_date`, version one, Odoo 18. Depends on `sale_stock` and `purchase_stock`.
 
 ## Background
 Odoo promises today plus the product's Customer Lead Time, whatever the stock or the vendor.
@@ -11,7 +11,7 @@ Odoo promises today plus the product's Customer Lead Time, whatever the stock or
 
 **Users.** The salesperson reads the date, presses the button or types a number. The buyer keeps vendor lead times and arrival dates correct. An administrator sets the extra safety days.
 
-## Gap with standard Odoo 19
+## Gap with standard Odoo 18
 
 | Need | Community and Enterprise | Module adds |
 |---|---|---|
@@ -52,7 +52,7 @@ Priority: M = must, S = should.
 
 **PRO-10 (M) Finding the day.** Take the balance at the end of each day. D is the first day from which the balance never falls below need, looking up to day L (vendor time). If D exists, R = D, otherwise R = L. If L is unknown, look at all future days and use D if it exists. Accept: 1,000 in stock, 2,000 sold for day 300, vendor 5, want 1: R = 0. Receipt on day 60, vendor 5: R = 5.
 
-**PRO-11 (M) Vendor time.** L is the total delay from Odoo's own lead time method for the warehouse stock location, rounded up. It includes Days to Purchase. Take the vendor as that method does, ignoring minimum quantity. If there is no Buy rule, L = vendor lead time + Days to Purchase. Accept: 20 + 3 gives 23.
+**PRO-11 (M) Vendor time.** L is the total delay from Odoo's own lead time method for the warehouse stock location, rounded up. It includes Days to Purchase and Security Lead Time for Purchase. Take the vendor as that method does, ignoring minimum quantity. If there is no Buy rule, L = vendor lead time + Days to Purchase + Security Lead Time for Purchase. Accept: 20 + 3 gives 23.
 
 **PRO-12 (M) Unknown vendor time.** No valid vendor, a vendor lead time of 0 or less, or a vendor time of more than 3,650 days means L is unknown, even with Days to Purchase. R is never negative. If PRO-10 finds no D, there is no date. Reason, first match: "Kept for later orders" (balance reaches need on some day), overdue, "Vendor time is not set" (vendor with 0 or less, or more than 3,650 days), "No supply known".
 
@@ -118,7 +118,7 @@ An overdue reference is only named for purchase orders.
 - Confirm banner: `These lines promise an earlier date than is realistic: Pump, Valve. Press "Use realistic dates" or check them before you confirm.`
 
 ## Out of scope and known limits
-- No automatic filling, late orders list, Odoo 18, transport time or working calendars.
+- No automatic filling, late orders list, transport time or working calendars.
 - Components of manufactured products are not checked.
 - Only confirmed demand counts: two open quotes can show the same goods.
 - Printed quotes and the portal show only the Delivery Date.

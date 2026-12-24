@@ -3,6 +3,7 @@ import io
 from odoo import Command, fields
 from odoo.exceptions import AccessError
 from odoo.tests import HttpCase, new_test_user, tagged
+from odoo.tools import mute_logger
 from odoo.tools.pdf import PdfFileReader
 
 from .common import PromiseCommon
@@ -16,12 +17,13 @@ class TestNegative(PromiseCommon):
         """A user with a single group."""
         return self.env["res.users"].create({
             "name": login, "login": login, "tz": "UTC",
-            "group_ids": [Command.set([self.env.ref(group).id])], **values,
+            "groups_id": [Command.set([self.env.ref(group).id])], **values,
         })
 
     def _move(self, product, quantity, day, source, destination):
         """A confirmed stock move that belongs to no transfer."""
         move = self.env["stock.move"].create({
+            "name": product.name,
             "product_id": product.id, "product_uom_qty": quantity, "date": self._at(day),
             "location_id": source.id, "location_dest_id": destination.id,
         })
@@ -159,13 +161,15 @@ class TestNegative(PromiseCommon):
             (orders, "dnw_lead_time_warning"),
         ):
             self.assertNotIn(name, model.fields_get())
-            for attempt in (
-                lambda: model.search_read([], [name]),
-                lambda: model.search([(name, "!=", False)]),
-                lambda: model.formatted_read_group([], [name], ["__count"]),
-            ):
-                with self.assertRaises(AccessError):
-                    attempt()
+            with self.assertRaises(AccessError):
+                model.search_read([], [name])
+            # not possible for anybody, because the field is not stored
+            with self.assertRaises(ValueError):
+                model.read_group([], ["__count"], [name])
+            # Odoo leaves out a condition on such a field, so the answer says nothing about it
+            with mute_logger("odoo.osv.expression"):
+                self.assertEqual(model.search([(name, "!=", False)]), model.search([]))
+                self.assertEqual(model.search([(name, "=", False)]), model.search([]))
 
     def test_pro_08_raised_quantity_after_part_receipt(self):
         # After a part receipt each receipt's own dates count, so the added goods are not early.

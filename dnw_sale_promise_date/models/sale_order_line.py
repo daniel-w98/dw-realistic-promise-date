@@ -3,7 +3,7 @@ from collections import defaultdict
 from datetime import timedelta
 
 from odoo import api, fields, models
-from odoo.tools import format_date
+from odoo.tools import float_compare, format_date
 
 OPEN_MOVE_STATES = ("waiting", "confirmed", "partially_available", "assigned")
 # A longer vendor time means "never", and very large numbers break date arithmetic.
@@ -37,8 +37,8 @@ class SaleOrderLine(models.Model):
         "order_id.order_line.sequence",
         "order_id.order_line.product_id",
         "order_id.order_line.product_uom_qty",
-        "order_id.order_line.product_uom_id",
-        "order_id.order_line.route_ids",
+        "order_id.order_line.product_uom",
+        "order_id.order_line.route_id",
         "order_id.order_line.warehouse_id",
         "order_id.order_line.product_no_variant_attribute_value_ids",
     )
@@ -127,10 +127,10 @@ class SaleOrderLine(models.Model):
             bom = boms.get(product)
             if not bom:
                 if product.is_storable:
-                    quantity = line.product_uom_id._origin._compute_quantity(line.product_uom_qty, product.uom_id)
+                    quantity = line.product_uom._origin._compute_quantity(line.product_uom_qty, product.uom_id)
                     needs.append((line, False, [(product, quantity, line.is_mto)]))
                 continue
-            factor = line.product_uom_id._origin._compute_quantity(
+            factor = line.product_uom._origin._compute_quantity(
                 line.product_uom_qty, bom.product_uom_id, round=False
             ) / bom.product_qty
             exploded = bom.explode(
@@ -148,7 +148,7 @@ class SaleOrderLine(models.Model):
                     part,
                     quantity,
                     line.is_mto
-                    or mto_route in (line.route_ids._origin or part.route_ids | part.categ_id.total_route_ids),
+                    or mto_route in (line.route_id._origin or part.route_ids | part.categ_id.total_route_ids),
                 )
                 for part, quantity in quantities.items()
             ]
@@ -236,7 +236,8 @@ class SaleOrderLine(models.Model):
         if "buy" in rules.mapped("action"):
             days = rules.with_context(bypass_delay_description=True)._get_lead_days(product)[0]["total_delay"]
         else:
-            days = seller.delay + warehouse.company_id.days_to_purchase
+            company = warehouse.company_id
+            days = seller.delay + company.po_lead + company.days_to_purchase
         if days > MAX_VENDOR_DAYS:
             return not_set
         return max(math.ceil(days), 0), False, False
@@ -252,7 +253,7 @@ class SaleOrderLine(models.Model):
                 return None, no_lead_reason
             return lead, self._dnw_get_vendor_reason(lead)
 
-        uom = product.uom_id
+        rounding = product.uom_id.rounding
         balance = stock["on_hand"] - used
         balances = {0: balance}
         arrivals = {}
@@ -260,7 +261,7 @@ class SaleOrderLine(models.Model):
         for day, quantity, reference in sorted(stock["events"], key=lambda event: event[:2]):
             balance += quantity
             balances[day] = balance
-            if quantity > 0 and uom.compare(balance, need) >= 0:
+            if quantity > 0 and float_compare(balance, need, precision_rounding=rounding) >= 0:
                 arrivals.setdefault(day, reference)
 
         # First day from which the balance stays high enough. Demand after the vendor
@@ -269,7 +270,7 @@ class SaleOrderLine(models.Model):
         for day in sorted(balances, reverse=True):
             if lead is not None and day > lead:
                 continue
-            if uom.compare(balances[day], need) < 0:
+            if float_compare(balances[day], need, precision_rounding=rounding) < 0:
                 break
             ready = day
         if ready == 0:
@@ -285,7 +286,7 @@ class SaleOrderLine(models.Model):
         overdue = min(stock["overdue"])[1] if stock["overdue"] else False
         if lead is not None:
             return lead, self._dnw_get_vendor_reason(lead, overdue)
-        if uom.compare(max(balances.values()), need) >= 0:
+        if float_compare(max(balances.values()), need, precision_rounding=rounding) >= 0:
             return None, self.env._("Kept for later orders")
         if overdue:
             return None, self.env._("%s is overdue", overdue)

@@ -1,4 +1,4 @@
-# Realistic Promise Dates for Odoo 19
+# Realistic Promise Dates for Odoo 18
 
 Shows on each quote line when the goods can leave the warehouse, and why. It warns when a quote promises an earlier date, and one button sets realistic dates. Free and open source, for Community and Enterprise.
 
@@ -8,9 +8,11 @@ The module is in [dnw_sale_promise_date](dnw_sale_promise_date).
 
 ## Install
 
-1. Download this repository, branch `19.0`, and add its folder to `addons_path`.
+1. Download this repository, branch `18.0`, and add its folder to `addons_path`.
 2. Restart Odoo. Turn on developer mode and choose **Apps > Update Apps List**.
 3. Remove the **Apps** filter, search for **Realistic Promise Dates** and press **Activate**.
+
+Other Odoo versions are in the branches `17.0` and `19.0`.
 
 Try new modules on a copy of your database first. The [user guide](docs/user-guide.md) shows the setup and daily use. Known limits are in the [module README](dnw_sale_promise_date/README.md).
 

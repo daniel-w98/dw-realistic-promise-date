@@ -22,14 +22,15 @@ class TestFixes(PromiseCommon):
         self.assertEqual(len(order.order_line.move_ids.picking_id), 2)
         self._assert_quote(product, 1, 5, f"Arrives {self._day_text(5)} ({order.name})")
 
-    def test_pro_10_arrival_without_reference(self):
+    def test_pro_10_arrival_without_transfer(self):
         product = self._product("Seal")
         self.env["stock.move"].create({
+            "name": "Arrival",
             "product_id": product.id, "product_uom_qty": 5, "date": self._at(10),
             "location_id": self.env.ref("stock.stock_location_suppliers").id,
             "location_dest_id": self.stock.id,
         })._action_confirm()
-        self._assert_quote(product, 5, 10, f"Arrives {self._day_text(10)}")
+        self._assert_quote(product, 5, 10, f"Arrives {self._day_text(10)} (Arrival)")
 
     def test_pro_12_negative_and_huge_vendor_time(self):
         for delay in (-5, 3651, 9999999):
