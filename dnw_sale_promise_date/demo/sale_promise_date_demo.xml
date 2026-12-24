@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- One quote line per main reason of the "Why" column. -->
+    <record id="dnw_demo_customer" model="res.partner">
+        <field name="name">Demo Customer (promise dates)</field>
+    </record>
+    <record id="dnw_demo_vendor" model="res.partner">
+        <field name="name">Demo Vendor (promise dates)</field>
+    </record>
+
+    <record id="dnw_demo_in_stock" model="product.product">
+        <field name="name">Demo Hose</field>
+        <field name="is_storable" eval="True"/>
+    </record>
+    <record id="dnw_demo_arriving" model="product.product">
+        <field name="name">Demo Pump</field>
+        <field name="is_storable" eval="True"/>
+        <field name="seller_ids" eval="[Command.create({'partner_id': ref('dnw_demo_vendor'), 'delay': 20})]"/>
+    </record>
+    <record id="dnw_demo_vendor_time" model="product.product">
+        <field name="name">Demo Valve</field>
+        <field name="is_storable" eval="True"/>
+        <field name="seller_ids" eval="[Command.create({'partner_id': ref('dnw_demo_vendor'), 'delay': 20})]"/>
+    </record>
+    <record id="dnw_demo_overdue" model="product.product">
+        <field name="name">Demo Motor</field>
+        <field name="is_storable" eval="True"/>
+        <field name="seller_ids" eval="[Command.create({'partner_id': ref('dnw_demo_vendor'), 'delay': 20})]"/>
+    </record>
+    <record id="dnw_demo_no_time" model="product.product">
+        <field name="name">Demo Filter</field>
+        <field name="is_storable" eval="True"/>
+        <field name="seller_ids" eval="[Command.create({'partner_id': ref('dnw_demo_vendor'), 'delay': 0})]"/>
+    </record>
+    <record id="dnw_demo_kept" model="product.product">
+        <field name="name">Demo Gasket</field>
+        <field name="is_storable" eval="True"/>
+    </record>
+    <record id="dnw_demo_no_supply" model="product.product">
+        <field name="name">Demo Seal</field>
+        <field name="is_storable" eval="True"/>
+    </record>
+
+    <record id="dnw_demo_quant_in_stock" model="stock.quant">
+        <field name="product_id" ref="dnw_demo_in_stock"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">100</field>
+    </record>
+    <record id="dnw_demo_quant_kept" model="stock.quant">
+        <field name="product_id" ref="dnw_demo_kept"/>
+        <field name="location_id" ref="stock.stock_location_stock"/>
+        <field name="inventory_quantity">10</field>
+    </record>
+    <function model="stock.quant" name="action_apply_inventory">
+        <value eval="[ref('dnw_demo_quant_in_stock'), ref('dnw_demo_quant_kept')]"/>
+    </function>
+
+    <!-- A later confirmed order that needs the gaskets. -->
+    <record id="dnw_demo_later_order" model="sale.order">
+        <field name="partner_id" ref="dnw_demo_customer"/>
+        <field name="commitment_date" eval="DateTime.now() + relativedelta(days=300)"/>
+        <field name="order_line" eval="[Command.create({'product_id': ref('dnw_demo_kept'), 'product_uom_qty': 20})]"/>
+    </record>
+    <function model="sale.order" name="action_confirm">
+        <value eval="[ref('dnw_demo_later_order')]"/>
+    </function>
+
+    <record id="dnw_demo_purchase_coming" model="purchase.order">
+        <field name="partner_id" ref="dnw_demo_vendor"/>
+        <field name="order_line" eval="[Command.create({'product_id': ref('dnw_demo_arriving'), 'product_qty': 10, 'date_planned': DateTime.now() + relativedelta(days=12)})]"/>
+    </record>
+    <record id="dnw_demo_purchase_late" model="purchase.order">
+        <field name="partner_id" ref="dnw_demo_vendor"/>
+        <field name="order_line" eval="[Command.create({'product_id': ref('dnw_demo_overdue'), 'product_qty': 10, 'date_planned': DateTime.now() - relativedelta(days=7)})]"/>
+    </record>
+    <function model="purchase.order" name="button_confirm">
+        <value eval="[ref('dnw_demo_purchase_coming'), ref('dnw_demo_purchase_late')]"/>
+    </function>
+
+    <record id="dnw_demo_quote" model="sale.order">
+        <field name="partner_id" ref="dnw_demo_customer"/>
+        <field name="order_line" eval="[
+            Command.create({'product_id': ref('dnw_demo_in_stock'), 'product_uom_qty': 5}),
+            Command.create({'product_id': ref('dnw_demo_arriving'), 'product_uom_qty': 5}),
+            Command.create({'product_id': ref('dnw_demo_vendor_time'), 'product_uom_qty': 5}),
+            Command.create({'product_id': ref('dnw_demo_overdue'), 'product_uom_qty': 5}),
+            Command.create({'product_id': ref('dnw_demo_no_time'), 'product_uom_qty': 5}),
+            Command.create({'product_id': ref('dnw_demo_kept'), 'product_uom_qty': 5}),
+            Command.create({'product_id': ref('dnw_demo_no_supply'), 'product_uom_qty': 5}),
+        ]"/>
+    </record>
+</odoo>

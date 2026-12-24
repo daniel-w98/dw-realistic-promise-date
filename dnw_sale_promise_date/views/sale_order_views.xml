@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="dnw_view_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form.dnw.promise.date</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='state']" position="before">
+                <button name="dnw_action_use_realistic_dates"
+                        type="object"
+                        string="Use realistic dates"
+                        help="Set the Lead Time of each line that has a date, including safety days."
+                        invisible="state not in ['draft', 'sent']"/>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-warning" role="alert" groups="base.group_user"
+                     invisible="not dnw_delivery_date_warning">
+                    <field name="dnw_delivery_date_warning"/>
+                </div>
+                <div class="alert alert-warning" role="alert" groups="base.group_user"
+                     invisible="not dnw_lead_time_warning">
+                    <field name="dnw_lead_time_warning"/>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='customer_lead']" position="after">
+                <field name="dnw_realistic_date" optional="show"
+                       column_invisible="parent.state not in ['draft', 'sent']"/>
+                <field name="dnw_realistic_reason" optional="show" width="170px"
+                       column_invisible="parent.state not in ['draft', 'sent']"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
