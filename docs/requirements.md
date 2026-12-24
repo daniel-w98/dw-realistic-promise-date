@@ -1,6 +1,6 @@
 # Realistic promise dates: requirements
 
-Module `dnw_sale_promise_date`, version one, Odoo 19. Depends on `sale_stock` and `purchase_stock`.
+Module `dnw_sale_promise_date`, version one, Odoo 17. Depends on `sale_stock` and `purchase_stock`.
 
 ## Background
 Odoo promises today plus the product's Customer Lead Time, whatever the stock or the vendor.
@@ -11,7 +11,7 @@ Odoo promises today plus the product's Customer Lead Time, whatever the stock or
 
 **Users.** The salesperson reads the date, presses the button or types a number. The buyer keeps vendor lead times and arrival dates correct. An administrator sets the extra safety days.
 
-## Gap with standard Odoo 19
+## Gap with standard Odoo 17
 
 | Need | Community and Enterprise | Module adds |
 |---|---|---|
@@ -36,7 +36,7 @@ Priority: M = must, S = should.
 
 **PRO-02 (M) Result per line.** Quotes (draft, sent) show `dnw_realistic_date` (today + R), `dnw_realistic_days` (R) and `dnw_realistic_reason`. Calculated, not stored. An unknown date is empty, never "today". Accept: all lines are current after saving and after reopening.
 
-**PRO-03 (M) Which lines.** Goods with Track Inventory, and kits with a tracked part. Nothing for services, untracked goods, combo headers, sections, notes, down payments, rental lines, or quantity 0 or less. Accept: date and reason are empty.
+**PRO-03 (M) Which lines.** Storable products, and kits with a tracked part. Nothing for services, consumables, combo headers, sections, notes, down payments, rental lines, or quantity 0 or less. Accept: date and reason are empty.
 
 **PRO-04 (M) Stock.** Count quantity on hand in the line's warehouse stock location and its sub-locations, without owner. Accept: owned goods, other warehouses and a check location outside the stock location do not count.
 
@@ -44,7 +44,7 @@ Priority: M = must, S = should.
 
 **PRO-06 (M) Lines above.** Subtract the need of lines higher on the same quote that use the same product (also as a kit part) and warehouse. Buy-to-order lines subtract nothing. Accept: 10 in stock, lines of 7 and 7, vendor 20: R is 0, then 20.
 
-**PRO-07 (M) Open moves.** Use stock moves of the company that are waiting, confirmed, partially or fully available. Incoming: from outside the stock location with final destination inside. Outgoing: the reverse. Use the final destination, else the destination. Not counted: moves within the stock location, customer returns, drafts, requests for quotation, other quotes. Outgoing moves dated today or earlier count today. Accept: goods sold on a two-step delivery are not promised again; a two-step receipt counts once.
+**PRO-07 (M) Open moves.** Use stock moves of the company that are waiting, confirmed, partially or fully available. Incoming: from outside the stock location or a first step that leads inside. Outgoing: the reverse. Odoo 17 makes all steps of a receipt at once, so goods are counted once, at the step where they are now. Not counted: moves within the stock location, customer returns, drafts, requests for quotation, other quotes. Outgoing moves dated today or earlier count today. Accept: goods sold on a two-step delivery are not promised again; a two-step receipt counts once.
 
 **PRO-08 (M) Receipt date.** For a purchase line with exactly one open vendor receipt and nothing received, use the line's Expected Arrival. If that is past, use the later of it and the receipt date. Otherwise use each receipt's date. Open receipts are counted as vendor transfers, not moves: several moves of the line in one transfer are one receipt, a move without a transfer counts as its own. Accept: buyer moves Expected Arrival from day 50 to 40: R = 40, also after raising the quantity first. After 4 of 10 are received and the rest moved to day 3: R = 3.
 
@@ -52,7 +52,7 @@ Priority: M = must, S = should.
 
 **PRO-10 (M) Finding the day.** Take the balance at the end of each day. D is the first day from which the balance never falls below need, looking up to day L (vendor time). If D exists, R = D, otherwise R = L. If L is unknown, look at all future days and use D if it exists. Accept: 1,000 in stock, 2,000 sold for day 300, vendor 5, want 1: R = 0. Receipt on day 60, vendor 5: R = 5.
 
-**PRO-11 (M) Vendor time.** L is the total delay from Odoo's own lead time method for the warehouse stock location, rounded up. It includes Days to Purchase. Take the vendor as that method does, ignoring minimum quantity. If there is no Buy rule, L = vendor lead time + Days to Purchase. Accept: 20 + 3 gives 23.
+**PRO-11 (M) Vendor time.** L is the total delay from Odoo's own lead time method for the warehouse stock location, rounded up. It includes Days to Purchase and Security Lead Time for Purchase. Take the vendor as that method does, ignoring minimum quantity. If there is no Buy rule, L = vendor lead time + Days to Purchase + Security Lead Time for Purchase. Accept: 20 + 3 gives 23.
 
 **PRO-12 (M) Unknown vendor time.** No valid vendor, a vendor lead time of 0 or less, or a vendor time of more than 3,650 days means L is unknown, even with Days to Purchase. R is never negative. If PRO-10 finds no D, there is no date. Reason, first match: "Kept for later orders" (balance reaches need on some day), overdue, "Vendor time is not set" (vendor with 0 or less, or more than 3,650 days), "No supply known".
 
@@ -118,7 +118,7 @@ An overdue reference is only named for purchase orders.
 - Confirm banner: `These lines promise an earlier date than is realistic: Pump, Valve. Press "Use realistic dates" or check them before you confirm.`
 
 ## Out of scope and known limits
-- No automatic filling, late orders list, Odoo 18, transport time or working calendars.
+- No automatic filling, late orders list, transport time or working calendars.
 - Components of manufactured products are not checked.
 - Only confirmed demand counts: two open quotes can show the same goods.
 - Printed quotes and the portal show only the Delivery Date.

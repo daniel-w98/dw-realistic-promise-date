@@ -22,7 +22,7 @@
                     <field name="dnw_lead_time_warning"/>
                 </div>
             </xpath>
-            <xpath expr="//field[@name='order_line']/list/field[@name='customer_lead']" position="after">
+            <xpath expr="//field[@name='order_line']/tree/field[@name='customer_lead']" position="after">
                 <field name="dnw_realistic_date" optional="show"
                        column_invisible="parent.state not in ['draft', 'sent']"/>
                 <field name="dnw_realistic_reason" optional="show" width="170px"

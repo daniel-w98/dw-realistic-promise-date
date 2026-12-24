@@ -23,7 +23,7 @@ class TestSupply(PromiseCommon):
 
     def test_pro_03_lines_without_result(self):
         service = self.env["product.product"].create({"name": "Fitting", "type": "service"})
-        untracked = self.env["product.product"].create({"name": "Glue", "type": "consu", "is_storable": False})
+        untracked = self.env["product.product"].create({"name": "Glue", "type": "consu"})
         tracked = self._product("Hose", stock=10)
         order = self._quote((service, 1), (untracked, 1), (tracked, 0), (tracked, -1))
         order.order_line = [
@@ -53,11 +53,10 @@ class TestSupply(PromiseCommon):
     def test_pro_05_dozens(self):
         product = self._product("Bolt", delay=20, stock=10)
         dozen = self.env.ref("uom.product_uom_dozen")
-        product.product_tmpl_id.uom_ids = dozen
         order = self.env["sale.order"].create({
             "partner_id": self.customer.id,
             "order_line": [Command.create({
-                "product_id": product.id, "product_uom_qty": 1, "product_uom_id": dozen.id,
+                "product_id": product.id, "product_uom_qty": 1, "product_uom": dozen.id,
             })],
         })
         self._assert_line(order.order_line, 20, "Vendor needs 20 days")
@@ -110,6 +109,20 @@ class TestSupply(PromiseCommon):
         self._assert_quote(product, 10, 12, reason)
         self._assert_quote(product, 11, 20, "Vendor needs 20 days")
 
+    def test_pro_07_two_step_receipt_in_parts(self):
+        """4 of 10 have arrived and wait to be put away: they count from tomorrow, the rest on its own date."""
+        self.warehouse.reception_steps = "two_steps"
+        product = self._product("Pump", delay=20)
+        order = self._purchase(product, 10, 12)
+        self._receive(order.picking_ids.filtered(lambda p: p.location_id.usage == "supplier"), 4)
+        put_away = self.env["stock.move"].search([
+            ("product_id", "=", product.id), ("location_dest_id", "=", self.stock.id),
+            ("state", "in", ("assigned", "partially_available")),
+        ])
+        self._assert_quote(product, 4, 1, f"Arrives {self._day_text(1)} ({put_away.picking_id.name})")
+        self._assert_quote(product, 10, 12, f"Arrives {self._day_text(12)} ({order.name})")
+        self._assert_quote(product, 11, 20, "Vendor needs 20 days")
+
     def test_pro_07_not_counted(self):
         product = self._product("Pump", delay=20)
         self.env["purchase.order"].create({
@@ -118,6 +131,7 @@ class TestSupply(PromiseCommon):
         })
         self._quote((product, 10))
         returned = self.env["stock.move"].create({
+            "name": "Return",
             "product_id": product.id,
             "product_uom_qty": 10,
             "location_id": self.env.ref("stock.stock_location_customers").id,

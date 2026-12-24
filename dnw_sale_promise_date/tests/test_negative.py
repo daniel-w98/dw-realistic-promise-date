@@ -3,7 +3,6 @@ import io
 from odoo import Command, fields
 from odoo.exceptions import AccessError
 from odoo.tests import HttpCase, new_test_user, tagged
-from odoo.tools.pdf import PdfFileReader
 
 from .common import PromiseCommon
 
@@ -16,12 +15,13 @@ class TestNegative(PromiseCommon):
         """A user with a single group."""
         return self.env["res.users"].create({
             "name": login, "login": login, "tz": "UTC",
-            "group_ids": [Command.set([self.env.ref(group).id])], **values,
+            "groups_id": [Command.set([self.env.ref(group).id])], **values,
         })
 
     def _move(self, product, quantity, day, source, destination):
         """A confirmed stock move that belongs to no transfer."""
         move = self.env["stock.move"].create({
+            "name": product.name,
             "product_id": product.id, "product_uom_qty": quantity, "date": self._at(day),
             "location_id": source.id, "location_dest_id": destination.id,
         })
@@ -70,17 +70,9 @@ class TestNegative(PromiseCommon):
         self.vendor.active = False
         self._assert_quote(product, 1, None, "No supply known")
 
-    def test_pro_03_negative_quantity_and_combo_header(self):
-        item = self._product("Pump", delay=20)
-        combo = self.env["product.combo"].create({
-            "name": "Combo", "combo_item_ids": [Command.create({"product_id": item.id})],
-        })
-        header = self.env["product.product"].create({
-            "name": "Set", "type": "combo", "combo_ids": [Command.set(combo.ids)],
-        })
-        order = self._quote((header, 1), (item, -3))
-        for line in order.order_line:
-            self._assert_line(line, None, False)
+    def test_pro_03_negative_quantity(self):
+        order = self._quote((self._product("Pump", delay=20), -3))
+        self._assert_line(order.order_line, None, False)
 
     def test_pro_18_sent_quote_and_several_orders(self):
         product = self._product("Pump", delay=20)
@@ -159,13 +151,13 @@ class TestNegative(PromiseCommon):
             (orders, "dnw_lead_time_warning"),
         ):
             self.assertNotIn(name, model.fields_get())
-            for attempt in (
-                lambda: model.search_read([], [name]),
-                lambda: model.search([(name, "!=", False)]),
-                lambda: model.formatted_read_group([], [name], ["__count"]),
-            ):
-                with self.assertRaises(AccessError):
-                    attempt()
+            with self.assertRaises(AccessError):
+                model.search_read([], [name])
+            with self.assertRaises(AccessError):
+                model.search([(name, "!=", False)])
+            # not possible for anybody, because the field is not stored
+            with self.assertRaises(ValueError):
+                model.read_group([], ["__count"], [name])
 
     def test_pro_08_raised_quantity_after_part_receipt(self):
         # After a part receipt each receipt's own dates count, so the added goods are not early.
@@ -206,8 +198,10 @@ class TestPortalPdf(PromiseCommon, HttpCase):
             force_report_rendering=True
         )._render_qweb_pdf("sale.action_report_saleorder", order.ids)
         self.assertEqual(kind, "pdf")
-        reader = PdfFileReader(io.BytesIO(content), strict=False)
-        text = "".join(reader.getPage(page).extractText() for page in range(reader.getNumPages()))
+        # The PyPDF2 of Odoo 17 reads no text out of these files, pdfminer does.
+        from pdfminer.high_level import extract_text
+
+        text = extract_text(io.BytesIO(content))
         self.assertIn("Pump", text, "the text of the PDF must be readable for this test to mean anything")
         for secret in (purchase.name, "Arrives", "Can ship on", "Vendor needs"):
             self.assertNotIn(secret, text)

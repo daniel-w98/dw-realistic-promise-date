@@ -6,10 +6,13 @@ class ResCompany(models.Model):
 
     dnw_promise_safety_days = fields.Integer(string="Extra Safety Days for Promise Dates")
 
-    _dnw_promise_safety_days_range = models.Constraint(
-        "CHECK(dnw_promise_safety_days BETWEEN 0 AND 365)",
-        "Extra safety days must be between 0 and 365.",
-    )
+    _sql_constraints = [
+        (
+            "dnw_promise_safety_days_range",
+            "CHECK(dnw_promise_safety_days BETWEEN 0 AND 365)",
+            "Extra safety days must be between 0 and 365.",
+        ),
+    ]
 
     def _dnw_get_safety_days(self):
         """Days a promise needs on top of the ready days, so that button and banners agree.

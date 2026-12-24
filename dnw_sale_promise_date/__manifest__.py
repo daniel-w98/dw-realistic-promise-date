@@ -1,6 +1,6 @@
 {
     "name": "Realistic Promise Dates",
-    "version": "19.0.1.0.0",
+    "version": "17.0.1.0.0",
     "category": "Sales/Sales",
     "summary": "Show on each quote line when the goods can really leave the warehouse, and why",
     "description": """

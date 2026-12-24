@@ -1,6 +1,6 @@
 # Realistic Promise Dates: user guide
 
-For Odoo 19, Community and Enterprise. Free, LGPL-3.
+For Odoo 17, Community and Enterprise. Free, LGPL-3.
 
 ## What it does
 
@@ -18,14 +18,14 @@ Odoo's own chart icon on the quote line is still there. It shows the forecast qu
 ## Set up in 5 steps
 
 1. Install **Realistic Promise Dates** from Apps. It needs the free apps Sales, Inventory and Purchase. Installing changes no date.
-2. On each product you want to check, tick **Track Inventory**.
-3. On the product's Purchase tab, add the vendor and its **Lead Time** in days. A Lead Time of 0 means "unknown".
+2. On each product you want to check, set the **Product Type** to **Storable Product**.
+3. On the product's Purchase tab, add the vendor and its **Delivery Lead Time** in days. A value of 0 means "unknown".
 4. Keep the **Expected Arrival** on your purchase order lines correct.
 5. Optional: in Inventory, Configuration, Settings, Advanced Scheduling, set **Extra Safety Days for Promise Dates**.
 
-![The extra safety days setting (Odoo 19 Community)](../dnw_sale_promise_date/static/description/05_safety_days_setting_ce.png)
+![The extra safety days setting (Odoo 17 Community)](../dnw_sale_promise_date/static/description/05_safety_days_setting_ce.png)
 
-*Odoo 19 Community*
+*Odoo 17 Community*
 
 ## Daily use
 
@@ -40,23 +40,23 @@ The button replaces the Lead Time on every line with a date, also one you typed.
 
 If the quote has a **Delivery Date**, Odoo uses that date and not the Lead Times. The module warns you when it is too early.
 
-![Warning on a quote that promises too early (Odoo 19 Community)](../dnw_sale_promise_date/static/description/02_lead_time_warning_ce.png)
+![Warning on a quote that promises too early (Odoo 17 Community)](../dnw_sale_promise_date/static/description/02_lead_time_warning_ce.png)
 
-*Odoo 19 Community*
+*Odoo 17 Community*
 
-![The quote after pressing Use realistic dates (Odoo 19 Community)](../dnw_sale_promise_date/static/description/03_use_realistic_dates_ce.png)
+![The quote after pressing Use realistic dates (Odoo 17 Community)](../dnw_sale_promise_date/static/description/03_use_realistic_dates_ce.png)
 
-*Odoo 19 Community*
+*Odoo 17 Community*
 
-![Warning that the Delivery Date is too early (Odoo 19 Community)](../dnw_sale_promise_date/static/description/04_delivery_date_warning_ce.png)
+![Warning that the Delivery Date is too early (Odoo 17 Community)](../dnw_sale_promise_date/static/description/04_delivery_date_warning_ce.png)
 
-*Odoo 19 Community*
+*Odoo 17 Community*
 
 After you confirm, Odoo schedules the delivery as usual:
 
-![Delivery scheduled on the realistic date (Odoo 19 Community)](../dnw_sale_promise_date/static/description/06_confirmed_delivery_ce.png)
+![Delivery scheduled on the realistic date (Odoo 17 Community)](../dnw_sale_promise_date/static/description/06_confirmed_delivery_ce.png)
 
-*Odoo 19 Community*
+*Odoo 17 Community*
 
 **Buyer**
 
@@ -64,19 +64,19 @@ Update the Expected Arrival on the purchase order line when the vendor gives a n
 
 ## Examples with numbers
 
-Quote made on 24 December 2026. The vendor needs 20 days, your company needs 3 days to place a purchase order (Days to Purchase), Customer Lead Time is 0 and there are no safety days.
+Quote made on 25 December 2026. The vendor needs 20 days, your company needs 3 days to place a purchase order (Days to Purchase), Customer Lead Time is 0 and there are no safety days.
 
 | Quote line | Situation | Can ship on | Why |
 |---|---|---|---|
-| 10 x Gate valve 2 inch | 40 in stock | 24 December | In stock |
-| 4 x Centrifugal pump 1.5 kW | 10 arrive on 5 January | 5 January | Arrives 5 January (P00002) |
-| 5 x Check valve 2 inch | 10 in stock, 8 already sold | 16 January | Vendor needs 23 days |
-| 2 x Booster pump 3 kW | Vendor receipt is 7 days late | 16 January | P00001 is overdue, vendor needs 23 days |
+| 10 x Gate valve 2 inch | 40 in stock | 25 December | In stock |
+| 4 x Centrifugal pump 1.5 kW | 10 arrive on 6 January | 6 January | Arrives 6 January (P00002) |
+| 5 x Check valve 2 inch | 10 in stock, 8 already sold | 17 January | Vendor needs 23 days |
+| 2 x Booster pump 3 kW | Vendor receipt is 7 days late | 17 January | P00001 is overdue, vendor needs 23 days |
 | 3 x Mechanical seal kit | No stock, no vendor | no date | No supply known |
 
-![A quote with the columns Can ship on and Why (Odoo 19 Community)](../dnw_sale_promise_date/static/description/01_quote_dates_and_reasons_ce.png)
+![A quote with the columns Can ship on and Why (Odoo 17 Community)](../dnw_sale_promise_date/static/description/01_quote_dates_and_reasons_ce.png)
 
-*Odoo 19 Community*
+*Odoo 17 Community*
 
 **Safety days.** Goods are ready in 12 days. Odoo's Security Lead Time for Sales is 3 days and your extra safety days are 2. "Can ship on" shows day 12. The button sets a Lead Time of 17 days, and Odoo schedules the delivery on day 14.
 
@@ -89,7 +89,7 @@ Quote made on 24 December 2026. The vendor needs 20 days, your company needs 3 d
 | Vendor needs 23 days | Buying new goods is the fastest way |
 | P00012 is overdue, vendor needs 20 days | The late receipt is not trusted |
 | P00012 is overdue | The receipt is late and no vendor time is known. No date |
-| Vendor time is not set | Fill in the vendor's Lead Time. No date |
+| Vendor time is not set | Fill in the vendor's Delivery Lead Time. No date |
 | Kept for later orders | Confirmed orders need the stock. No date |
 | Manufactured, not calculated | It must be produced first. No date |
 | No supply known | No stock, nothing coming, no vendor. No date |
@@ -100,7 +100,7 @@ For a kit, the reason starts with the part that takes longest, or the part witho
 
 **Does it change my dates by itself?** No. Lead Times change only when you press the button or type them.
 
-**Why is there no date and no reason on a line?** The module skips services, goods without Track Inventory, sections, notes, down payments, rental lines and quantity 0.
+**Why is there no date and no reason on a line?** The module skips services, consumables, sections, notes, down payments, rental lines and quantity 0.
 
 **I put the vendor's days into Customer Lead Time before.** The module does not add that number to its result. The button replaces it. If part of it was handling time, enter it as safety days.
 

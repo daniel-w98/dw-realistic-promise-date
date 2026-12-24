@@ -1,7 +1,7 @@
 import math
 from datetime import timedelta
 
-from odoo import api, fields, models
+from odoo import _, api, fields, models
 from odoo.tools import float_compare, format_date
 
 
@@ -37,7 +37,7 @@ class SaleOrder(models.Model):
                 # Odoo uses the Delivery Date and ignores the Lead Times.
                 earliest = today + timedelta(days=math.ceil(max(lines.mapped("dnw_realistic_days")) + safety))
                 if fields.Datetime.context_timestamp(order, order.commitment_date).date() < earliest:
-                    order.dnw_delivery_date_warning = self.env._(
+                    order.dnw_delivery_date_warning = _(
                         "The Delivery Date is too early. For the lines with a known date, "
                         "the earliest realistic Delivery Date is %s.",
                         format_date(self.env, earliest, date_format="d MMMM yyyy"),
@@ -49,7 +49,7 @@ class SaleOrder(models.Model):
                     ) < 0
                 )
                 if early:
-                    order.dnw_lead_time_warning = self.env._(
+                    order.dnw_lead_time_warning = _(
                         "These lines promise an earlier date than is realistic: %s. "
                         'Press "Use realistic dates" or check them before you confirm.',
                         ", ".join(dict.fromkeys(line.product_id.name for line in early)),

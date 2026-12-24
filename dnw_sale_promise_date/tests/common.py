@@ -27,7 +27,7 @@ class PromiseCommon(TransactionCase):
         """A tracked product, with a vendor when `delay` is given."""
         if delay is not None:
             values["seller_ids"] = [Command.create({"partner_id": self.vendor.id, "delay": delay})]
-        product = self.env["product.product"].create({"name": name, "is_storable": True, **values})
+        product = self.env["product.product"].create({"name": name, "type": "product", **values})
         if stock:
             self._add_stock(product, stock)
         return product

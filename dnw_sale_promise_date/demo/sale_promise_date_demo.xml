@@ -10,35 +10,35 @@
 
     <record id="dnw_demo_in_stock" model="product.product">
         <field name="name">Demo Hose</field>
-        <field name="is_storable" eval="True"/>
+        <field name="type">product</field>
     </record>
     <record id="dnw_demo_arriving" model="product.product">
         <field name="name">Demo Pump</field>
-        <field name="is_storable" eval="True"/>
+        <field name="type">product</field>
         <field name="seller_ids" eval="[Command.create({'partner_id': ref('dnw_demo_vendor'), 'delay': 20})]"/>
     </record>
     <record id="dnw_demo_vendor_time" model="product.product">
         <field name="name">Demo Valve</field>
-        <field name="is_storable" eval="True"/>
+        <field name="type">product</field>
         <field name="seller_ids" eval="[Command.create({'partner_id': ref('dnw_demo_vendor'), 'delay': 20})]"/>
     </record>
     <record id="dnw_demo_overdue" model="product.product">
         <field name="name">Demo Motor</field>
-        <field name="is_storable" eval="True"/>
+        <field name="type">product</field>
         <field name="seller_ids" eval="[Command.create({'partner_id': ref('dnw_demo_vendor'), 'delay': 20})]"/>
     </record>
     <record id="dnw_demo_no_time" model="product.product">
         <field name="name">Demo Filter</field>
-        <field name="is_storable" eval="True"/>
+        <field name="type">product</field>
         <field name="seller_ids" eval="[Command.create({'partner_id': ref('dnw_demo_vendor'), 'delay': 0})]"/>
     </record>
     <record id="dnw_demo_kept" model="product.product">
         <field name="name">Demo Gasket</field>
-        <field name="is_storable" eval="True"/>
+        <field name="type">product</field>
     </record>
     <record id="dnw_demo_no_supply" model="product.product">
         <field name="name">Demo Seal</field>
-        <field name="is_storable" eval="True"/>
+        <field name="type">product</field>
     </record>
 
     <record id="dnw_demo_quant_in_stock" model="stock.quant">

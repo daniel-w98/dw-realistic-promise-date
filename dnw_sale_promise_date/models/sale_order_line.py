@@ -2,8 +2,8 @@ import math
 from collections import defaultdict
 from datetime import timedelta
 
-from odoo import api, fields, models
-from odoo.tools import format_date
+from odoo import _, api, fields, models
+from odoo.tools import float_compare, format_date
 
 OPEN_MOVE_STATES = ("waiting", "confirmed", "partially_available", "assigned")
 # A longer vendor time means "never", and very large numbers break date arithmetic.
@@ -37,10 +37,9 @@ class SaleOrderLine(models.Model):
         "order_id.order_line.sequence",
         "order_id.order_line.product_id",
         "order_id.order_line.product_uom_qty",
-        "order_id.order_line.product_uom_id",
-        "order_id.order_line.route_ids",
+        "order_id.order_line.product_uom",
+        "order_id.order_line.route_id",
         "order_id.order_line.warehouse_id",
-        "order_id.order_line.product_no_variant_attribute_value_ids",
     )
     @api.depends_context("lang", "tz")
     def _compute_dnw_realistic_date(self):
@@ -111,7 +110,7 @@ class SaleOrderLine(models.Model):
         lines = self.filtered(
             lambda line: not line.display_type
             and not line.is_downpayment
-            and line.product_id.type == "consu"
+            and line.product_id.type in ("consu", "product")
             and line.product_uom_qty > 0
             and (line.warehouse_id or line.order_id.warehouse_id)
             and not ("is_rental" in line._fields and line.is_rental)
@@ -126,21 +125,18 @@ class SaleOrderLine(models.Model):
             product = line.product_id._origin
             bom = boms.get(product)
             if not bom:
-                if product.is_storable:
-                    quantity = line.product_uom_id._origin._compute_quantity(line.product_uom_qty, product.uom_id)
+                if product.type == "product":
+                    quantity = line.product_uom._origin._compute_quantity(line.product_uom_qty, product.uom_id)
                     needs.append((line, False, [(product, quantity, line.is_mto)]))
                 continue
-            factor = line.product_uom_id._origin._compute_quantity(
+            factor = line.product_uom._origin._compute_quantity(
                 line.product_uom_qty, bom.product_uom_id, round=False
             ) / bom.product_qty
-            exploded = bom.explode(
-                product, factor,
-                never_attribute_values=line.product_no_variant_attribute_value_ids._origin,
-            )[1]
+            exploded = bom.explode(product, factor)[1]
             quantities = defaultdict(float)
             for bom_line, data in exploded:
                 part = bom_line.product_id
-                if part.is_storable:
+                if part.type == "product":
                     quantities[part] += bom_line.product_uom_id._compute_quantity(data["qty"], part.uom_id)
             mto_route = (line.warehouse_id or line.order_id.warehouse_id)._origin.mto_pull_id.route_id
             parts = [
@@ -148,7 +144,7 @@ class SaleOrderLine(models.Model):
                     part,
                     quantity,
                     line.is_mto
-                    or mto_route in (line.route_ids._origin or part.route_ids | part.categ_id.total_route_ids),
+                    or mto_route in (line.route_id._origin or part.route_ids | part.categ_id.total_route_ids),
                 )
                 for part, quantity in quantities.items()
             ]
@@ -162,6 +158,7 @@ class SaleOrderLine(models.Model):
         Returns {product id: {"on_hand", "events": [(day, quantity, reference)], "overdue"}}.
         """
         location = warehouse.lot_stock_id
+        inside_path = warehouse.view_location_id.parent_path
         today = fields.Date.context_today(self)
         supply = {product.id: {"on_hand": 0.0, "events": [], "overdue": []} for product in products}
         for product, quantity in products.env["stock.quant"]._read_group(
@@ -178,34 +175,62 @@ class SaleOrderLine(models.Model):
             ],
             [
                 "product_id", "product_qty", "date", "location_id", "location_dest_id",
-                "location_final_id", "purchase_line_id", "picking_id", "reference",
+                "move_orig_ids", "move_dest_ids", "purchase_line_id", "picking_id", "reference",
             ],
         )
         for move in moves:
             comes_from_stock = move.location_id.parent_path.startswith(location.parent_path)
-            # The final location, so that the first step of a two-step flow already counts.
-            goes_to_stock = (move.location_final_id or move.location_dest_id).parent_path.startswith(
-                location.parent_path
+            goes_to_stock = (
+                move.location_dest_id.parent_path.startswith(location.parent_path)
+                if comes_from_stock else self._dnw_leads_to_stock(move, warehouse)
             )
             # Customer returns may never arrive, so they are not supply.
             if comes_from_stock == goes_to_stock or (goes_to_stock and move.location_id.usage == "customer"):
                 continue
+            quantity = move.product_qty
+            if goes_to_stock:
+                # Odoo 17 makes all steps at once: what an earlier step still has to bring is counted there.
+                coming = move.move_orig_ids.filtered(
+                    lambda m: m.state not in ("done", "cancel")
+                    and m.location_dest_id.parent_path.startswith(inside_path)
+                )
+                quantity -= sum(coming.mapped("product_qty"))
+                if float_compare(quantity, 0, precision_rounding=move.product_id.uom_id.rounding) <= 0:
+                    continue
             stock = supply[move.product_id.id]
             purchase = move.purchase_line_id.order_id
-            date = self._dnw_get_receipt_date(move, today) if goes_to_stock else move.date
+            date = self._dnw_get_receipt_date(move, warehouse, today) if goes_to_stock else move.date
             day = (fields.Datetime.context_timestamp(self, date).date() - today).days
             if not goes_to_stock:
-                stock["events"].append((max(day, 0), -move.product_qty, False))
+                stock["events"].append((max(day, 0), -quantity, False))
             elif day >= 0:
                 # A receipt expected today is only usable from tomorrow.
                 reference = purchase.name or move.picking_id.name or move.reference
-                stock["events"].append((max(day, 1), move.product_qty, reference))
+                stock["events"].append((max(day, 1), quantity, reference))
             elif purchase:
                 stock["overdue"].append((date, purchase.name))
         return supply
 
-    def _dnw_get_receipt_date(self, move, today):
+    def _dnw_leads_to_stock(self, move, warehouse):
+        """Follow the next steps, so that the first step of a two or three step flow already counts."""
+        stock_path = warehouse.lot_stock_id.parent_path
+        inside_path = warehouse.view_location_id.parent_path
+        seen = move.browse()
+        while move:
+            if any(m.location_dest_id.parent_path.startswith(stock_path) for m in move):
+                return True
+            seen |= move
+            # Only steps inside this warehouse: goods on the way from another one are counted on arrival here.
+            inside = move.filtered(lambda m: m.location_dest_id.parent_path.startswith(inside_path))
+            move = inside.move_dest_ids.filtered(lambda m: m.state != "cancel") - seen
+        return False
+
+    def _dnw_get_receipt_date(self, move, warehouse, today):
         """Prefer the Expected Arrival: Odoo does not move the receipt when a buyer changes it."""
+        arrived = move.move_orig_ids.filtered(lambda m: m.state == "done")
+        if arrived and move.location_id.parent_path.startswith(warehouse.view_location_id.parent_path):
+            # Odoo 17 keeps the planned date on the next step when goods arrive early or late.
+            return max(arrived.mapped("date"))
         line = move.purchase_line_id
         if not line.date_planned or line.qty_received or move.location_id.usage != "supplier":
             return move.date
@@ -229,14 +254,15 @@ class SaleOrderLine(models.Model):
             return None, True, False
         seller = product._select_seller(quantity=None)
         if not seller:
-            return None, False, self.env._("No supply known")
-        not_set = None, False, self.env._("Vendor time is not set")
+            return None, False, _("No supply known")
+        not_set = None, False, _("Vendor time is not set")
         if seller.delay <= 0:
             return not_set
         if "buy" in rules.mapped("action"):
             days = rules.with_context(bypass_delay_description=True)._get_lead_days(product)[0]["total_delay"]
         else:
-            days = seller.delay + warehouse.company_id.days_to_purchase
+            company = warehouse.company_id
+            days = seller.delay + company.po_lead + company.days_to_purchase
         if days > MAX_VENDOR_DAYS:
             return not_set
         return max(math.ceil(days), 0), False, False
@@ -245,14 +271,14 @@ class SaleOrderLine(models.Model):
         """Pick the earliest day from stock or vendor, and say which one it is."""
         lead, manufactured, no_lead_reason = vendor
         if manufactured:
-            no_lead_reason = self.env._("Manufactured, not calculated")
+            no_lead_reason = _("Manufactured, not calculated")
         if is_mto:
             # Bought or made for this order only, so stock does not help.
             if lead is None:
                 return None, no_lead_reason
             return lead, self._dnw_get_vendor_reason(lead)
 
-        uom = product.uom_id
+        rounding = product.uom_id.rounding
         balance = stock["on_hand"] - used
         balances = {0: balance}
         arrivals = {}
@@ -260,7 +286,7 @@ class SaleOrderLine(models.Model):
         for day, quantity, reference in sorted(stock["events"], key=lambda event: event[:2]):
             balance += quantity
             balances[day] = balance
-            if quantity > 0 and uom.compare(balance, need) >= 0:
+            if quantity > 0 and float_compare(balance, need, precision_rounding=rounding) >= 0:
                 arrivals.setdefault(day, reference)
 
         # First day from which the balance stays high enough. Demand after the vendor
@@ -269,34 +295,34 @@ class SaleOrderLine(models.Model):
         for day in sorted(balances, reverse=True):
             if lead is not None and day > lead:
                 continue
-            if uom.compare(balances[day], need) < 0:
+            if float_compare(balances[day], need, precision_rounding=rounding) < 0:
                 break
             ready = day
         if ready == 0:
-            return 0, self.env._("In stock")
+            return 0, _("In stock")
         if ready:
             date = fields.Date.context_today(self) + timedelta(days=ready)
             date = format_date(self.env, date, date_format="d MMMM")
             if not arrivals[ready]:
-                return ready, self.env._("Arrives %s", date)
-            return ready, self.env._("Arrives %(date)s (%(reference)s)", date=date, reference=arrivals[ready])
+                return ready, _("Arrives %s", date)
+            return ready, _("Arrives %(date)s (%(reference)s)", date=date, reference=arrivals[ready])
         if manufactured:
             return None, no_lead_reason
         overdue = min(stock["overdue"])[1] if stock["overdue"] else False
         if lead is not None:
             return lead, self._dnw_get_vendor_reason(lead, overdue)
-        if uom.compare(max(balances.values()), need) >= 0:
-            return None, self.env._("Kept for later orders")
+        if float_compare(max(balances.values()), need, precision_rounding=rounding) >= 0:
+            return None, _("Kept for later orders")
         if overdue:
-            return None, self.env._("%s is overdue", overdue)
+            return None, _("%s is overdue", overdue)
         return None, no_lead_reason
 
     def _dnw_get_vendor_reason(self, days, overdue=False):
         """Full sentences for one and many days, so that translators can handle both."""
         if overdue:
             if days == 1:
-                return self.env._("%s is overdue, vendor needs 1 day", overdue)
-            return self.env._("%(order)s is overdue, vendor needs %(days)s days", order=overdue, days=days)
+                return _("%s is overdue, vendor needs 1 day", overdue)
+            return _("%(order)s is overdue, vendor needs %(days)s days", order=overdue, days=days)
         if days == 1:
-            return self.env._("Vendor needs 1 day")
-        return self.env._("Vendor needs %s days", days)
+            return _("Vendor needs 1 day")
+        return _("Vendor needs %s days", days)

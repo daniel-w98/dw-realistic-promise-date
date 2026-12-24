@@ -17,7 +17,7 @@ class TestSpeed(PromiseCommon):
         products = self.env["product.product"].create([
             {
                 "name": f"Item {index}",
-                "is_storable": True,
+                "type": "product",
                 "seller_ids": [Command.create({"partner_id": self.vendor.id, "delay": 20})],
             }
             for index in range(50)
@@ -25,6 +25,7 @@ class TestSpeed(PromiseCommon):
         customers = self.env.ref("stock.stock_location_customers")
         self.env["stock.move"].create([
             {
+                "name": "Delivery",
                 "product_id": products[index % 50].id,
                 "product_uom_qty": 1,
                 "location_id": self.stock.id,
@@ -52,10 +53,11 @@ class TestSpeed(PromiseCommon):
         self.assertLess(duration, 1.5)
 
     def test_pro_26_no_search_per_line(self):
-        product = self._product("Pump", delay=20, stock=5)
+        # Less than the small quote needs, so that both sizes also write an arrival date.
+        product = self._product("Pump", delay=20, stock=2)
         self._purchase(product, 10, 12)
-        counts = []
-        for size in (5, 50):
+        counts = []  # the first quote only fills Odoo's own caches
+        for size in (5, 5, 50):
             order = self._quote(*[(product, 1)] * size)
             self.env.flush_all()
             self.env.invalidate_all()
@@ -64,12 +66,12 @@ class TestSpeed(PromiseCommon):
             before = self.cr.sql_log_count
             order.order_line.mapped("dnw_realistic_reason")
             counts.append(self.cr.sql_log_count - before)
-        self.assertEqual(counts[0], counts[1], "queries must not grow with the number of lines")
+        self.assertEqual(counts[1], counts[2], "queries must not grow with the number of lines")
 
     def test_pro_26_one_query_per_product(self):
         """Measured: Odoo's rule lookup costs one query for each different product."""
-        counts = []
-        for size in (5, 50):
+        counts = []  # the first quote only fills Odoo's own caches
+        for size in (5, 5, 50):
             products = [self._product(f"Item {size}-{index}", delay=20) for index in range(size)]
             order = self._quote(*[(product, 1) for product in products])
             self.env.flush_all()
@@ -78,5 +80,5 @@ class TestSpeed(PromiseCommon):
             before = self.cr.sql_log_count
             order.order_line.mapped("dnw_realistic_reason")
             counts.append(self.cr.sql_log_count - before)
-        _logger.info("5 and 50 products: %s and %s queries", *counts)
-        self.assertLessEqual(counts[1] - counts[0], 45, "at most one more query per product")
+        _logger.info("5 and 50 products: %s and %s queries", *counts[1:])
+        self.assertLessEqual(counts[2] - counts[1], 45, "at most one more query per product")
