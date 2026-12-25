@@ -19,6 +19,8 @@ class TestFixes(PromiseCommon):
         order = self._purchase(product, 10, 5)
         order.picking_ids.move_ids.copy({"picking_id": order.picking_ids.copy({"move_ids": []}).id})._action_confirm()
         order.order_line.date_planned = self._at(40)
+        # Odoo moves every open receipt along with the order line, the warehouse plans them again
+        order.order_line.move_ids.date = self._at(5)
         self.assertEqual(len(order.order_line.move_ids.picking_id), 2)
         self._assert_quote(product, 1, 5, f"Arrives {self._day_text(5)} ({order.name})")
 

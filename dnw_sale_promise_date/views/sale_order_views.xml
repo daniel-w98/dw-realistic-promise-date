@@ -23,9 +23,9 @@
                 </div>
             </xpath>
             <xpath expr="//field[@name='order_line']/list/field[@name='customer_lead']" position="after">
-                <field name="dnw_realistic_date" optional="show"
+                <field name="dnw_realistic_date" optional="show" width="92px"
                        column_invisible="parent.state not in ['draft', 'sent']"/>
-                <field name="dnw_realistic_reason" optional="show" width="170px"
+                <field name="dnw_realistic_reason" optional="show" width="[85,240]"
                        column_invisible="parent.state not in ['draft', 'sent']"/>
             </xpath>
         </field>

@@ -1,16 +1,16 @@
 # Realistic promise dates: test plan
 
-Module `dnw_sale_promise_date` 19.0.1.0.0. Contact: hello@danielwidjojo.dev
+Module `dnw_sale_promise_date` 20.0.1.0.0. Contact: hello@danielwidjojo.dev
 
 ## Scope
-Requirements PRO-01 to PRO-28. Not in scope: online shop, deliveries, late orders list, Odoo 18.
+Requirements PRO-01 to PRO-28. Not in scope: online shop, deliveries, late orders list, older Odoo versions.
 
 ## Environments
 | Name | Content |
 |---|---|
-| Community 19 | Sales, Inventory, Purchase, Manufacturing, Dropshipping |
-| Enterprise 19 | The same plus Accounting, Barcode, Quality. Rental added for one run |
-| Empty Community 19 | Only the module and what it depends on (automatic tests) |
+| Community 20 | New database with only the module and what it depends on (automatic tests) |
+| Community 20 with manufacturing | The same plus Manufacturing |
+| Many apps | Sales, Purchase, Inventory, Accounting, Manufacturing, Subcontracting, Landed Costs, Dropshipping, Repair, Maintenance, Point of Sale, employees at the till, Projects |
 | Screens | One Community and one Enterprise demo database, administrator |
 
 ## Test types
@@ -48,7 +48,7 @@ Method: A = developer's automatic test, N = `tests/test_negative.py`, S = script
 | QA-PRO-25 | PRO-12 | edge | Extra safety days 4000000 with a Delivery Date | Quote still opens | S |
 | QA-PRO-26 | PRO-13 | positive | Buy to order route on product and line, dropship | Stock ignored | A |
 | QA-PRO-27 | PRO-14 | positive | Kit, kit inside kit, sold kit, unknown part, buy to order part, kit of services | Part with the longest wait decides | A,S |
-| QA-PRO-28 | PRO-15 | negative | Manufactured product, manufactured part of a kit, Buy and Manufacture routes | Not calculated unless in stock | A,S |
+| QA-PRO-28 | PRO-15 | negative | Manufactured product, manufactured part of a kit, Buy and Manufacture on the warehouse, with a bill of materials | Not calculated unless in stock | A,S |
 | QA-PRO-29 | PRO-16 | positive | Reason texts compared with Screen texts | Same words | A,U |
 | QA-PRO-30 | PRO-16 | positive | Reason texts in a second language | Translated text | - |
 | QA-PRO-31 | PRO-17 | edge | Late evening receipt; today of the user; UTC+13 and UTC-11 | User's calendar day | A,N |

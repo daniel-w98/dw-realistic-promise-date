@@ -131,7 +131,7 @@ class SaleOrderLine(models.Model):
                     needs.append((line, False, [(product, quantity, line.is_mto)]))
                 continue
             factor = line.product_uom_id._origin._compute_quantity(
-                line.product_uom_qty, bom.product_uom_id, round=False
+                line.product_uom_qty, bom.uom_id, round=False
             ) / bom.product_qty
             exploded = bom.explode(
                 product, factor,
@@ -141,7 +141,7 @@ class SaleOrderLine(models.Model):
             for bom_line, data in exploded:
                 part = bom_line.product_id
                 if part.is_storable:
-                    quantities[part] += bom_line.product_uom_id._compute_quantity(data["qty"], part.uom_id)
+                    quantities[part] += bom_line.uom_id._compute_quantity(data["qty"], part.uom_id)
             mto_route = (line.warehouse_id or line.order_id.warehouse_id)._origin.mto_pull_id.route_id
             parts = [
                 (
@@ -178,13 +178,13 @@ class SaleOrderLine(models.Model):
             ],
             [
                 "product_id", "product_qty", "date", "location_id", "location_dest_id",
-                "location_final_id", "purchase_line_id", "picking_id", "reference",
+                "forecasted_location_id", "purchase_line_id", "picking_id", "reference",
             ],
         )
         for move in moves:
             comes_from_stock = move.location_id.parent_path.startswith(location.parent_path)
             # The final location, so that the first step of a two-step flow already counts.
-            goes_to_stock = (move.location_final_id or move.location_dest_id).parent_path.startswith(
+            goes_to_stock = (move.forecasted_location_id or move.location_dest_id).parent_path.startswith(
                 location.parent_path
             )
             # Customer returns may never arrive, so they are not supply.
@@ -205,7 +205,7 @@ class SaleOrderLine(models.Model):
         return supply
 
     def _dnw_get_receipt_date(self, move, today):
-        """Prefer the Expected Arrival: Odoo does not move the receipt when a buyer changes it."""
+        """Prefer the Expected Arrival: receipts from before Odoo 20 can still have an older date."""
         line = move.purchase_line_id
         if not line.date_planned or line.qty_received or move.location_id.usage != "supplier":
             return move.date
@@ -231,12 +231,12 @@ class SaleOrderLine(models.Model):
         if not seller:
             return None, False, self.env._("No supply known")
         not_set = None, False, self.env._("Vendor time is not set")
-        if seller.delay <= 0:
+        if seller["delay"] <= 0:
             return not_set
         if "buy" in rules.mapped("action"):
-            days = rules.with_context(bypass_delay_description=True)._get_lead_days(product)[0]["total_delay"]
+            days = rules._get_lead_days(product, bypass_delay_description=True)[0]["total_delay"]
         else:
-            days = seller.delay + warehouse.company_id.days_to_purchase
+            days = seller["delay"] + warehouse.company_id.days_to_purchase
         if days > MAX_VENDOR_DAYS:
             return not_set
         return max(math.ceil(days), 0), False, False

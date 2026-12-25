@@ -1,4 +1,4 @@
-# Realistic Promise Dates for Odoo 19
+# Realistic Promise Dates for Odoo 20
 
 Shows on each quote line when the goods can leave the warehouse, and why. It warns when a quote promises an earlier date, and one button sets realistic dates. Free and open source, for Community and Enterprise.
 
@@ -8,7 +8,7 @@ The module is in [dnw_sale_promise_date](dnw_sale_promise_date).
 
 ## Install
 
-1. Download this repository, branch `19.0`, and add its folder to `addons_path`.
+1. Download this repository, branch `20.0`, and add its folder to `addons_path`.
 2. Restart Odoo. Turn on developer mode and choose **Apps > Update Apps List**.
 3. Remove the **Apps** filter, search for **Realistic Promise Dates** and press **Activate**.
 
@@ -16,7 +16,7 @@ Try new modules on a copy of your database first. The [user guide](docs/user-gui
 
 ## How it is tested
 
-Automatic tests on Community, on Enterprise and on an empty database, and tests on the real screens: [requirements](docs/requirements.md), [test plan](docs/test-plan.md), [test report](docs/test-report.md). [How we work](docs/TEAM.md) explains the four roles behind the module.
+Automatic tests on a new database, also with many other apps installed, and tests on the real screens: [requirements](docs/requirements.md), [test plan](docs/test-plan.md), [test report](docs/test-report.md). [How we work](docs/TEAM.md) explains the four roles behind the module.
 
 Also free: [Receipt Tolerance](https://github.com/daniel-w98/dw-receipt-tolerance), which closes small shortages on receipts without a backorder.
 

@@ -28,6 +28,7 @@ class TestVendor(PromiseCommon):
         route = self.env.ref("stock.route_warehouse0_mto")
         route.active = True
         product = self._product("Pump", delay=20, stock=100)
+        (route + self.warehouse.buy_pull_id.route_id).product_selectable = True
         product.route_ids = route + self.warehouse.buy_pull_id.route_id
         self._assert_quote(product, 1, 20, "Vendor needs 20 days")
         # A buy-to-order line takes nothing from stock.
@@ -91,7 +92,8 @@ class TestVendor(PromiseCommon):
         if not route:
             self.skipTest("Manufacturing is not installed")
         product = self._product("Cabinet")
-        product.route_ids = route
+        # Since Odoo 20 the warehouse has this route, and a bill of materials decides.
+        self.warehouse.route_ids += route
         self.env["mrp.bom"].create({"product_tmpl_id": product.product_tmpl_id.id, "product_qty": 1})
         self._assert_quote(product, 1, None, "Manufactured, not calculated")
         self._add_stock(product, 2)

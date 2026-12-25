@@ -4,16 +4,24 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0-20260817\n"
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 12:41+0000\n"
-"PO-Revision-Date: 2026-12-24 12:41+0000\n"
+"POT-Creation-Date: 2026-12-25 07:04+0000\n"
+"PO-Revision-Date: 2026-12-25 07:04+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: dnw_sale_promise_date
+#: model:ir.module.module,description:base.module_dnw_sale_promise_date
+msgid ""
+"\n"
+"Each quote line shows the earliest day that stock and purchases support, with the\n"
+"reason. A button sets the Lead Time of the lines from it.\n"
+msgstr ""
 
 #. module: dnw_sale_promise_date
 #. odoo-python
@@ -62,7 +70,7 @@ msgstr ""
 
 #. module: dnw_sale_promise_date
 #: model:ir.model,name:dnw_sale_promise_date.model_res_company
-msgid "Companies"
+msgid "Company"
 msgstr ""
 
 #. module: dnw_sale_promise_date
@@ -152,6 +160,11 @@ msgid "Ready Days"
 msgstr ""
 
 #. module: dnw_sale_promise_date
+#: model:ir.module.module,shortdesc:base.module_dnw_sale_promise_date
+msgid "Realistic Promise Dates"
+msgstr ""
+
+#. module: dnw_sale_promise_date
 #: model:ir.model,name:dnw_sale_promise_date.model_sale_order
 msgid "Sales Order"
 msgstr ""
@@ -164,6 +177,13 @@ msgstr ""
 #. module: dnw_sale_promise_date
 #: model_terms:ir.ui.view,arch_db:dnw_sale_promise_date.dnw_view_order_form
 msgid "Set the Lead Time of each line that has a date, including safety days."
+msgstr ""
+
+#. module: dnw_sale_promise_date
+#: model:ir.module.module,summary:base.module_dnw_sale_promise_date
+msgid ""
+"Show on each quote line when the goods can really leave the warehouse, and "
+"why"
 msgstr ""
 
 #. module: dnw_sale_promise_date

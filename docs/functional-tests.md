@@ -5,7 +5,7 @@ These tests show what the module does for the business. "Day 12" means 12 days a
 ## Before you start
 Use a test database with Sales, Inventory, Purchase and the module. Sign in as an administrator. Set every company safety day and Days to Purchase to 0, unless a test says otherwise. Use a warehouse with one-step receipt and delivery, and your own time zone.
 
-**New product (used in most tests).** Sales > Products > Products > New. Type "Goods", tick "Track Inventory", leave Customer Lead Time (Inventory tab) at 0. On the Purchase tab add a line with a vendor and a Lead Time. If the Lead Time column is hidden, show it with the column button at the right of the list header. Use a new product for each test.
+**New product (used in most tests).** Sales > Products > Products > New. Type "Goods", tick "Track Inventory", leave Delivery Time (Inventory tab) at 0. On the Purchase tab add a line with a vendor and a Lead Time. If the Lead Time column is hidden, show it with the column button at the right of the list header. Use a new product for each test.
 
 **Set stock.** Inventory > Operations > Physical Inventory > New: choose the product and WH/Stock, type the counted quantity, then Apply.
 
@@ -75,7 +75,7 @@ Expected: A "Vendor time is not set", B "No supply known". Both dates empty. Lea
 
 ## FT-PRO-11 Buy-to-order
 Requirements: PRO-13
-Setup: Purchase > Configuration > Settings: turn on "Replenish on Order (MTO)". Product with stock 100, vendor time 20, and on its Inventory tab the route "Replenish on Order (MTO)" and "Buy".
+Setup: Purchase > Configuration > Settings: turn on "Replenish on Order (MTO)". Product with stock 100, vendor time 20, and on its Inventory tab the route "Replenish on Order (MTO)". The "Buy" route comes from the warehouse.
 Steps: New quote for 1.
 Expected: day 20, "Vendor needs 20 days", although stock exists.
 

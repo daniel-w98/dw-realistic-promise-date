@@ -1,17 +1,17 @@
 # Realistic promise dates: requirements
 
-Module `dnw_sale_promise_date`, version one, Odoo 19. Depends on `sale_stock` and `purchase_stock`.
+Module `dnw_sale_promise_date`, version one, Odoo 20. Depends on `sale_stock` and `purchase_stock`.
 
 ## Background
-Odoo promises today plus the product's Customer Lead Time, whatever the stock or the vendor.
+Odoo promises today plus the product's Delivery Time, whatever the stock or the vendor.
 
-**Example.** A pump is not in stock. The vendor needs 20 days. Customer Lead Time is 0. Odoo promises today. With this module the quote line says "Vendor needs 20 days". If 10 pumps already arrive in 12 days and are free, it says "Arrives 5 January (P00012)".
+**Example.** A pump is not in stock. The vendor needs 20 days. Delivery Time is 0. Odoo promises today. With this module the quote line says "Vendor needs 20 days". If 10 pumps already arrive in 12 days and are free, it says "Arrives 5 January (P00012)".
 
 **Goal.** Each quote line shows the earliest day that stock and purchases support, and why. A button uses it.
 
 **Users.** The salesperson reads the date, presses the button or types a number. The buyer keeps vendor lead times and arrival dates correct. An administrator sets the extra safety days.
 
-## Gap with standard Odoo 19
+## Gap with standard Odoo 20
 
 | Need | Community and Enterprise | Module adds |
 |---|---|---|
@@ -60,7 +60,7 @@ Priority: M = must, S = should.
 
 **PRO-14 (S) Kits** (only if Manufacturing is installed). Calculate every tracked part, including parts of sub-kits. The line takes the largest R. If any part is unknown, the line is unknown. Accept: parts free: 0; all sold, vendor 20: 20; one part arrives in 6 days: 6.
 
-**PRO-15 (M) Manufactured** (Odoo would manufacture it at this location). Stock and open moves give a date as in PRO-10. Otherwise, or if buy-to-order, no date: "Manufactured, not calculated".
+**PRO-15 (M) Manufactured** (Odoo would manufacture it at this location; in Odoo 20 "Manufacture" is a route of the warehouse and a bill of materials decides). Stock and open moves give a date as in PRO-10. Otherwise, or if buy-to-order, no date: "Manufactured, not calculated".
 
 **PRO-16 (M) Texts** are exactly as in "Screen texts" and translatable.
 
@@ -82,7 +82,7 @@ Priority: M = must, S = should.
 
 **PRO-25 (M) Companies.** Stock, moves, vendor, Days to Purchase and safety days are those of the order's company. Accept: order of company B while A is selected uses B's vendor.
 
-**PRO-26 (S) Speed.** A 50 line quote with 5,000 open moves calculates in under 1.5 seconds on the test machine. Moves are not searched line by line. Measured: one extra query for each different product on the quote.
+**PRO-26 (S) Speed.** A 50 line quote with 5,000 open moves calculates in under 1.5 seconds on the test machine. Moves are not searched line by line. Measured by an automatic test: two extra queries for each different product on the quote.
 
 **PRO-27 (M) Uninstall** works without errors. Columns, button, banners and setting disappear. Lead Times filled earlier stay.
 
@@ -118,13 +118,13 @@ An overdue reference is only named for purchase orders.
 - Confirm banner: `These lines promise an earlier date than is realistic: Pump, Valve. Press "Use realistic dates" or check them before you confirm.`
 
 ## Out of scope and known limits
-- No automatic filling, late orders list, Odoo 18, transport time or working calendars.
+- No automatic filling, late orders list, older Odoo versions, transport time or working calendars.
 - Components of manufactured products are not checked.
 - Only confirmed demand counts: two open quotes can show the same goods.
 - Printed quotes and the portal show only the Delivery Date.
 - Stock in other warehouses and expired lots are not handled specially (expired lots count).
 - Lines above reduce stock even when they will be bought new, so the result can be cautious.
-- A receipt date changed only on the transfer is ignored while PRO-08 uses the order line date.
+- Odoo 20 moves the receipt with the Expected Arrival. Only receipts from before an upgrade can keep an older date; PRO-08 then uses the order line date.
 - With two or three step receipts, goods that have arrived but are not yet put into stock are not counted from the next day, so the quote may show the vendor time.
 - Not tested: online shop, quote templates, very large databases.
 

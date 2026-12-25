@@ -1,8 +1,8 @@
 # Realistic Promise Dates
 
-`dnw_sale_promise_date`, for Odoo 19 Community and Enterprise.
+`dnw_sale_promise_date`, for Odoo 20 Community and Enterprise.
 
-Odoo promises today plus the product's Customer Lead Time, whatever the stock or the vendor. This module shows on each quote line the earliest day that your stock and purchases support, and why.
+Odoo promises today plus the product's Delivery Time, whatever the stock or the vendor. This module shows on each quote line the earliest day that your stock and purchases support, and why.
 
 - **Can ship on:** the first day the goods can leave the warehouse. Transport time is not included.
 - **Why:** where the date comes from.
@@ -11,7 +11,7 @@ Odoo promises today plus the product's Customer Lead Time, whatever the stock or
 
 ## What Odoo promises and what is realistic
 
-Customer Lead Time is 0 and the vendor needs 20 days.
+Delivery Time is 0 and the vendor needs 20 days.
 
 | Situation | Odoo promises | Can ship on | Why |
 |---|---|---|---|
@@ -80,9 +80,9 @@ Example: goods are ready on day 12, Security Lead Time is 3. The Lead Time becom
 
 Extra Safety Days can be 0 to 365. The module adds at least 0 and at most 3,650 safety days in total.
 
-## If you typed the vendor time into Customer Lead Time
+## If you typed the vendor time into Delivery Time
 
-Some companies put the vendor's 20 days into "Customer Lead Time" as a workaround. The module does not add that value to its result, because the days would count twice. When you press the button, it replaces the Lead Time. If part of that value was handling time, enter it as safety days instead.
+Some companies put the vendor's 20 days into "Delivery Time" as a workaround. The module does not add that value to its result, because the days would count twice. When you press the button, it replaces the Lead Time. If part of that value was handling time, enter it as safety days instead.
 
 ## Known limits
 
@@ -91,7 +91,7 @@ Some companies put the vendor's 20 days into "Customer Lead Time" as a workaroun
 - Printed quotes and the customer portal show only the Delivery Date.
 - Stock in other warehouses and expired lots are not handled specially. Expired lots count.
 - Lines higher on a quote reduce stock even when they will be bought new, so the result can be cautious.
-- A receipt date changed only on the transfer is ignored while the purchase line has one open receipt and nothing received. Change the Expected Arrival on the order line.
+- Odoo 20 moves the receipt when the Expected Arrival changes. A receipt from before an upgrade can still show an older date. The module then uses the Expected Arrival of the order line while the line has one open receipt and nothing received.
 - Dropshipped parts of a kit that does not track inventory are checked against stock.
 - With two or three step receipts, goods that have arrived but are not yet put into stock are not counted from the next day, so the quote may show the vendor time.
 - No transport time, working calendars, automatic filling or late order list.
@@ -102,7 +102,7 @@ Some companies put the vendor's 20 days into "Customer Lead Time" as a workaroun
 - The fields `dnw_realistic_date`, `dnw_realistic_days` and `dnw_realistic_reason` on `sale.order.line` are calculated and not stored.
 - The calculation reads stock and purchases with system rights, for the order's company only. It returns only the date and the reason.
 - Odoo's own lead time calculation is not overridden. The button writes `customer_lead`.
-- Stock and moves are read in grouped queries for all products of a quote. A test with 50 lines and 5,500 open moves must finish in 1.5 seconds. Each different product on the quote costs one more query, because Odoo looks up its buying rules.
+- Stock and moves are read in grouped queries for all products of a quote. A test with 50 lines and 5,500 open moves must finish in 1.5 seconds. Each different product on the quote costs two more queries, because Odoo looks up its buying rules.
 - Uninstalling removes the columns, button, banners and setting. Lead Times that were filled in stay.
 
 ## Run the tests
@@ -113,7 +113,7 @@ Use a test database.
 odoo-bin -d test_db -i dnw_sale_promise_date --test-tags /dnw_sale_promise_date --stop-after-init
 ```
 
-Tests for kits, manufacturing and dropshipping are skipped when those apps are not installed.
+Tests for kits, manufacturing and dropshipping are skipped when those apps are not installed. In Odoo 20, "Manufacture" is chosen on the warehouse, not on the product, and a bill of materials decides.
 
 ## Support and licence
 
