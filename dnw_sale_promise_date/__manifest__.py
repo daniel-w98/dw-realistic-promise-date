@@ -19,7 +19,7 @@ reason. A button sets the Lead Time of the lines from it.
     "demo": [
         "demo/sale_promise_date_demo.xml",
     ],
-    "images": ["static/description/cover.png", "static/description/cover_screenshot.png"],
+    "images": ["static/description/cover.png"],
     "installable": True,
     "application": False,
 }
