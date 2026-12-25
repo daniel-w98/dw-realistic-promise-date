@@ -118,6 +118,5 @@ Tests for kits, manufacturing and dropshipping are skipped when those apps are n
 ## Support and licence
 
 Questions and problems: hello@danielwidjojo.dev
-Website: https://danielwidjojo.dev
 
 Made by Daniel Widjojo. Licence: LGPL-3.
