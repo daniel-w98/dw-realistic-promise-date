@@ -7,7 +7,7 @@
 Each quote line shows the earliest day that stock and purchases support, with the
 reason. A button sets the Lead Time of the lines from it.
 """,
-    "author": "Daniel Widjojo",
+    "author": "Daniel Widjojo, danielwidjojo.dev",
     "website": "https://danielwidjojo.dev",
     "support": "hello@danielwidjojo.dev",
     "license": "LGPL-3",
