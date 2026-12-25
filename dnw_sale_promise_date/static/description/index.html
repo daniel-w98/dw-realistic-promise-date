@@ -1,159 +1,158 @@
-<div class="container" style="max-width:960px;font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;color:#141821;background-color:#ffffff;padding:16px;">
-<img src="icon.png" alt="DW icon" width="64" height="64" style="width:64px;height:64px;border-radius:6px;"/>
-<h1 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;font-weight:600;line-height:1.2;color:#141821;font-size:36px;margin:16px 0 8px 0;">Realistic Promise Dates</h1>
-<p style="color:#141821;font-size:19px;line-height:1.5;margin:0 0 16px 0;">See on each quote line when the goods can really leave your warehouse, and why.</p>
-<p style="margin:0 0 16px 0;"><span style="display:inline-block;border:1px solid #d9dce3;border-radius:6px;padding:4px 10px;margin:0 6px 6px 0;font-size:13px;color:#141821;background-color:#ffffff;">Odoo 18</span><span style="display:inline-block;border:1px solid #d9dce3;border-radius:6px;padding:4px 10px;margin:0 6px 6px 0;font-size:13px;color:#141821;background-color:#ffffff;">Community and Enterprise</span><span style="display:inline-block;border:1px solid #d9dce3;border-radius:6px;padding:4px 10px;margin:0 6px 6px 0;font-size:13px;color:#141821;background-color:#ffffff;">Free, LGPL-3</span></p>
-<p style="color:#4a5263;font-size:13px;margin:8px 0 4px 0;">Odoo 18 Community</p>
-<img src="01_quote_dates_and_reasons_ce.png" alt="Quote lines with the columns Can ship on and Why (Community)" style="width:100%;height:auto;border:1px solid #d9dce3;border-radius:6px;"/>
-<h2 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;font-weight:600;line-height:1.2;color:#141821;font-size:26px;margin:48px 0 16px 0;padding-top:24px;border-top:1px solid #d9dce3;">The problem</h2>
-<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;font-weight:600;line-height:1.2;color:#141821;font-size:19px;margin:24px 0 8px 0;">The salesperson says Friday</h3>
-<p style="color:#4a5263;font-size:16px;line-height:1.6;margin:0 0 12px 0;">The stock is already sold to another customer, and the vendor needs three weeks.</p>
-<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;font-weight:600;line-height:1.2;color:#141821;font-size:19px;margin:24px 0 8px 0;">The information is in Odoo, but not on the quote</h3>
-<p style="color:#4a5263;font-size:16px;line-height:1.6;margin:0 0 12px 0;">It is spread over stock, deliveries, purchase orders and vendor lead times. The quote line does not say which date they support.</p>
-<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;font-weight:600;line-height:1.2;color:#141821;font-size:19px;margin:24px 0 8px 0;">The promised date ignores supply</h3>
-<p style="color:#4a5263;font-size:16px;line-height:1.6;margin:0 0 12px 0;">Odoo counts the promised date from the product's Customer Lead Time. With a Customer Lead Time of 0, it expects delivery today, also when nothing is in stock.</p>
-<p style="color:#4a5263;font-size:16px;line-height:1.6;margin:0 0 12px 0;">Odoo already has a chart icon on the quote line. It shows the forecast quantity on the promised date, turns red when that is not enough, and opens the forecast report. This module answers the other question: from which day is the quantity there, and why.</p>
-<h2 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;font-weight:600;line-height:1.2;color:#141821;font-size:26px;margin:48px 0 16px 0;padding-top:24px;border-top:1px solid #d9dce3;">How it works</h2>
-<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;font-weight:600;line-height:1.2;color:#141821;font-size:19px;margin:24px 0 8px 0;">1. Make the quote</h3>
-<p style="color:#4a5263;font-size:16px;line-height:1.6;margin:0 0 12px 0;">Each line shows "Can ship on" and "Why", and a warning appears when the quote promises an earlier date.</p>
-<p style="color:#4a5263;font-size:13px;margin:8px 0 4px 0;">Odoo 18 Community</p>
-<img src="02_lead_time_warning_ce.png" alt="Warning on a quote whose lines promise an earlier date than is realistic (Community)" style="width:100%;height:auto;border:1px solid #d9dce3;border-radius:6px;"/>
-<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;font-weight:600;line-height:1.2;color:#141821;font-size:19px;margin:24px 0 8px 0;">2. Press Use realistic dates</h3>
-<p style="color:#4a5263;font-size:16px;line-height:1.6;margin:0 0 12px 0;">The button sets the Lead Time of each line that has a date, including your safety days.</p>
-<p style="color:#4a5263;font-size:13px;margin:8px 0 4px 0;">Odoo 18 Community</p>
-<img src="03_use_realistic_dates_ce.png" alt="Quote after pressing Use realistic dates, with the Lead Time column shown (Community)" style="width:100%;height:auto;border:1px solid #d9dce3;border-radius:6px;"/>
-<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;font-weight:600;line-height:1.2;color:#141821;font-size:19px;margin:24px 0 8px 0;">3. Confirm the order</h3>
-<p style="color:#4a5263;font-size:16px;line-height:1.6;margin:0 0 12px 0;">Odoo schedules the delivery from the Lead Time, as it always does. A Delivery Date on the order still comes first.</p>
-<p style="color:#4a5263;font-size:13px;margin:8px 0 4px 0;">Odoo 18 Community</p>
-<img src="06_confirmed_delivery_ce.png" alt="Delivery of a confirmed order, scheduled on the realistic date (Community)" style="width:100%;height:auto;border:1px solid #d9dce3;border-radius:6px;"/>
-<h2 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;font-weight:600;line-height:1.2;color:#141821;font-size:26px;margin:48px 0 16px 0;padding-top:24px;border-top:1px solid #d9dce3;">Example with numbers</h2>
-<p style="color:#4a5263;font-size:16px;line-height:1.6;margin:0 0 12px 0;">A quote made on 25 December 2026. Customer Lead Time is 0 and there are no safety days, so Odoo alone expects every line today. The vendor needs 20 days and your company needs 3 days to place a purchase order.</p>
-<div style="overflow:auto;">
-<table class="table" style="width:100%;border-collapse:collapse;font-size:14px;margin:0 0 12px 0;color:#141821;">
-<thead><tr><th style="border:1px solid #d9dce3;padding:8px 10px;text-align:left;vertical-align:top;color:#141821;background-color:#f0f1f4;">Quote line</th><th style="border:1px solid #d9dce3;padding:8px 10px;text-align:left;vertical-align:top;color:#141821;background-color:#f0f1f4;">Situation</th><th style="border:1px solid #d9dce3;padding:8px 10px;text-align:left;vertical-align:top;color:#141821;background-color:#f0f1f4;">Can ship on, and why</th></tr></thead>
+<div class="container" style="font-family:'IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; color:#141821; padding:16px">
+<img src="icon.png" alt="DW icon" width="64" height="64" style="border-radius:6px"/>
+<h1 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-weight:600; color:#141821; font-size:36px; margin:16px 0 8px 0">Realistic Promise Dates</h1>
+<p style="color:#141821; font-size:19px; margin:0 0 16px 0">See on each quote line when the goods can really leave your warehouse, and why.</p>
+<p style="margin:0 0 16px 0"><span class="d-inline-block" style="border:1px solid #d9dce3; border-radius:6px; padding:4px 10px; margin:0 6px 6px 0; font-size:13px; color:#141821">Odoo 18</span><span class="d-inline-block" style="border:1px solid #d9dce3; border-radius:6px; padding:4px 10px; margin:0 6px 6px 0; font-size:13px; color:#141821">Community and Enterprise</span><span class="d-inline-block" style="border:1px solid #d9dce3; border-radius:6px; padding:4px 10px; margin:0 6px 6px 0; font-size:13px; color:#141821">Free, LGPL-3</span></p>
+<p style="color:#4a5263; font-size:13px; margin:8px 0 4px 0">Odoo 18 Community</p>
+<img class="w-100" src="01_quote_dates_and_reasons_ce.png" alt="Quote lines with the columns Can ship on and Why (Community)" style="border:1px solid #d9dce3; border-radius:6px"/>
+<h2 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-weight:600; color:#141821; font-size:26px; margin:48px 0 16px 0; padding-top:24px; border-top:1px solid #d9dce3">The problem</h2>
+<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-weight:600; color:#141821; font-size:19px; margin:24px 0 8px 0">The salesperson says Friday</h3>
+<p style="color:#4a5263; font-size:16px; margin:0 0 12px 0">The stock is already sold to another customer, and the vendor needs three weeks.</p>
+<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-weight:600; color:#141821; font-size:19px; margin:24px 0 8px 0">The information is in Odoo, but not on the quote</h3>
+<p style="color:#4a5263; font-size:16px; margin:0 0 12px 0">It is spread over stock, deliveries, purchase orders and vendor lead times. The quote line does not say which date they support.</p>
+<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-weight:600; color:#141821; font-size:19px; margin:24px 0 8px 0">The promised date ignores supply</h3>
+<p style="color:#4a5263; font-size:16px; margin:0 0 12px 0">Odoo counts the promised date from the product's Customer Lead Time. With a Customer Lead Time of 0, it expects delivery today, also when nothing is in stock.</p>
+<p style="color:#4a5263; font-size:16px; margin:0 0 12px 0">Odoo already has a chart icon on the quote line. It shows the forecast quantity on the promised date, turns red when that is not enough, and opens the forecast report. This module answers the other question: from which day is the quantity there, and why.</p>
+<h2 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-weight:600; color:#141821; font-size:26px; margin:48px 0 16px 0; padding-top:24px; border-top:1px solid #d9dce3">How it works</h2>
+<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-weight:600; color:#141821; font-size:19px; margin:24px 0 8px 0">1. Make the quote</h3>
+<p style="color:#4a5263; font-size:16px; margin:0 0 12px 0">Each line shows "Can ship on" and "Why", and a warning appears when the quote promises an earlier date.</p>
+<p style="color:#4a5263; font-size:13px; margin:8px 0 4px 0">Odoo 18 Community</p>
+<img class="w-100" src="02_lead_time_warning_ce.png" alt="Warning on a quote whose lines promise an earlier date than is realistic (Community)" style="border:1px solid #d9dce3; border-radius:6px"/>
+<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-weight:600; color:#141821; font-size:19px; margin:24px 0 8px 0">2. Press Use realistic dates</h3>
+<p style="color:#4a5263; font-size:16px; margin:0 0 12px 0">The button sets the Lead Time of each line that has a date, including your safety days.</p>
+<p style="color:#4a5263; font-size:13px; margin:8px 0 4px 0">Odoo 18 Community</p>
+<img class="w-100" src="03_use_realistic_dates_ce.png" alt="Quote after pressing Use realistic dates, with the Lead Time column shown (Community)" style="border:1px solid #d9dce3; border-radius:6px"/>
+<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-weight:600; color:#141821; font-size:19px; margin:24px 0 8px 0">3. Confirm the order</h3>
+<p style="color:#4a5263; font-size:16px; margin:0 0 12px 0">Odoo schedules the delivery from the Lead Time, as it always does. A Delivery Date on the order still comes first.</p>
+<p style="color:#4a5263; font-size:13px; margin:8px 0 4px 0">Odoo 18 Community</p>
+<img class="w-100" src="06_confirmed_delivery_ce.png" alt="Delivery of a confirmed order, scheduled on the realistic date (Community)" style="border:1px solid #d9dce3; border-radius:6px"/>
+<h2 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-weight:600; color:#141821; font-size:26px; margin:48px 0 16px 0; padding-top:24px; border-top:1px solid #d9dce3">Example with numbers</h2>
+<p style="color:#4a5263; font-size:16px; margin:0 0 12px 0">A quote made on 25 December 2026. Customer Lead Time is 0 and there are no safety days, so Odoo alone expects every line today. The vendor needs 20 days and your company needs 3 days to place a purchase order.</p>
+<div class="overflow-auto">
+<table class="table w-100" style="border-collapse:collapse; font-size:14px; margin:0 0 12px 0; color:#141821">
+<thead><tr><th class="text-start align-top bg-light" style="border:1px solid #d9dce3; padding:8px 10px; color:#141821">Quote line</th><th class="text-start align-top bg-light" style="border:1px solid #d9dce3; padding:8px 10px; color:#141821">Situation</th><th class="text-start align-top bg-light" style="border:1px solid #d9dce3; padding:8px 10px; color:#141821">Can ship on, and why</th></tr></thead>
 <tbody>
-<tr><td style="border:1px solid #d9dce3;padding:8px 10px;text-align:left;vertical-align:top;color:#141821;">10 x Gate valve 2 inch</td><td style="border:1px solid #d9dce3;padding:8px 10px;text-align:left;vertical-align:top;color:#141821;">40 in stock</td><td style="border:1px solid #d9dce3;padding:8px 10px;text-align:left;vertical-align:top;color:#141821;"><b>25 December</b><br/>In stock</td></tr>
-<tr><td style="border:1px solid #d9dce3;padding:8px 10px;text-align:left;vertical-align:top;color:#141821;">4 x Centrifugal pump 1.5 kW</td><td style="border:1px solid #d9dce3;padding:8px 10px;text-align:left;vertical-align:top;color:#141821;">10 arrive on 6 January</td><td style="border:1px solid #d9dce3;padding:8px 10px;text-align:left;vertical-align:top;color:#141821;"><b>6 January</b><br/>Arrives 6 January (P00005)</td></tr>
-<tr><td style="border:1px solid #d9dce3;padding:8px 10px;text-align:left;vertical-align:top;color:#141821;">5 x Check valve 2 inch</td><td style="border:1px solid #d9dce3;padding:8px 10px;text-align:left;vertical-align:top;color:#141821;">10 in stock, 8 already sold</td><td style="border:1px solid #d9dce3;padding:8px 10px;text-align:left;vertical-align:top;color:#141821;"><b>17 January</b><br/>Vendor needs 23 days</td></tr>
-<tr><td style="border:1px solid #d9dce3;padding:8px 10px;text-align:left;vertical-align:top;color:#141821;">2 x Booster pump 3 kW</td><td style="border:1px solid #d9dce3;padding:8px 10px;text-align:left;vertical-align:top;color:#141821;">Vendor receipt is 7 days late</td><td style="border:1px solid #d9dce3;padding:8px 10px;text-align:left;vertical-align:top;color:#141821;"><b>17 January</b><br/>P00004 is overdue, vendor needs 23 days</td></tr>
-<tr><td style="border:1px solid #d9dce3;padding:8px 10px;text-align:left;vertical-align:top;color:#141821;">3 x Mechanical seal kit</td><td style="border:1px solid #d9dce3;padding:8px 10px;text-align:left;vertical-align:top;color:#141821;">No stock, no vendor</td><td style="border:1px solid #d9dce3;padding:8px 10px;text-align:left;vertical-align:top;color:#141821;"><b>no date</b><br/>No supply known</td></tr>
+<tr><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px; color:#141821">10 x Gate valve 2 inch</td><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px; color:#141821">40 in stock</td><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px; color:#141821"><b>25 December</b><br/>In stock</td></tr>
+<tr><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px; color:#141821">4 x Centrifugal pump 1.5 kW</td><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px; color:#141821">10 arrive on 6 January</td><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px; color:#141821"><b>6 January</b><br/>Arrives 6 January (P00005)</td></tr>
+<tr><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px; color:#141821">5 x Check valve 2 inch</td><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px; color:#141821">10 in stock, 8 already sold</td><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px; color:#141821"><b>17 January</b><br/>Vendor needs 23 days</td></tr>
+<tr><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px; color:#141821">2 x Booster pump 3 kW</td><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px; color:#141821">Vendor receipt is 7 days late</td><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px; color:#141821"><b>17 January</b><br/>P00004 is overdue, vendor needs 23 days</td></tr>
+<tr><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px; color:#141821">3 x Mechanical seal kit</td><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px; color:#141821">No stock, no vendor</td><td class="text-start align-top" style="border:1px solid #d9dce3; padding:8px 10px; color:#141821"><b>no date</b><br/>No supply known</td></tr>
 </tbody>
 </table>
 </div>
-<h2 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;font-weight:600;line-height:1.2;color:#141821;font-size:26px;margin:48px 0 16px 0;padding-top:24px;border-top:1px solid #d9dce3;">What you get</h2>
-<ul style="color:#4a5263;font-size:16px;line-height:1.6;margin:0 0 12px 0;padding-left:20px;">
-  <li style="margin-bottom:6px;">Two columns on quotes: <b>Can ship on</b> and <b>Why</b>.</li>
-  <li style="margin-bottom:6px;">Stock, incoming goods, goods already sold and vendor lead time are all counted.</li>
-  <li style="margin-bottom:6px;">Lines higher on the same quote take stock first.</li>
-  <li style="margin-bottom:6px;">A receipt that is late is not trusted. The reason names the purchase order.</li>
-  <li style="margin-bottom:6px;"><b>Use realistic dates</b> fills the Lead Times. Nothing is filled in until you press it.</li>
-  <li style="margin-bottom:6px;">A warning when the Lead Times or the Delivery Date of a quote are too early. It never blocks.</li>
-  <li style="margin-bottom:6px;">Extra safety days per company.</li>
-  <li style="margin-bottom:6px;">Kits are checked part by part (needs the Manufacturing app).</li>
-  <li style="margin-bottom:6px;">A salesperson needs no Inventory or Purchase rights to see the date and reason.</li>
+<h2 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-weight:600; color:#141821; font-size:26px; margin:48px 0 16px 0; padding-top:24px; border-top:1px solid #d9dce3">What you get</h2>
+<ul style="color:#4a5263; font-size:16px; margin:0 0 12px 0; padding-left:20px">
+  <li style="margin-bottom:6px">Two columns on quotes: <b>Can ship on</b> and <b>Why</b>.</li>
+  <li style="margin-bottom:6px">Stock, incoming goods, goods already sold and vendor lead time are all counted.</li>
+  <li style="margin-bottom:6px">Lines higher on the same quote take stock first.</li>
+  <li style="margin-bottom:6px">A receipt that is late is not trusted. The reason names the purchase order.</li>
+  <li style="margin-bottom:6px"><b>Use realistic dates</b> fills the Lead Times. Nothing is filled in until you press it.</li>
+  <li style="margin-bottom:6px">A warning when the Lead Times or the Delivery Date of a quote are too early. It never blocks.</li>
+  <li style="margin-bottom:6px">Extra safety days per company.</li>
+  <li style="margin-bottom:6px">Kits are checked part by part (needs the Manufacturing app).</li>
+  <li style="margin-bottom:6px">A salesperson needs no Inventory or Purchase rights to see the date and reason.</li>
 </ul>
-<h2 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;font-weight:600;line-height:1.2;color:#141821;font-size:26px;margin:48px 0 16px 0;padding-top:24px;border-top:1px solid #d9dce3;">Same screens in Community and Enterprise</h2>
-<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;font-weight:600;line-height:1.2;color:#141821;font-size:19px;margin:24px 0 8px 0;">Quote lines with the columns Can ship on and Why</h3>
+<h2 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-weight:600; color:#141821; font-size:26px; margin:48px 0 16px 0; padding-top:24px; border-top:1px solid #d9dce3">Same screens in Community and Enterprise</h2>
+<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-weight:600; color:#141821; font-size:19px; margin:24px 0 8px 0">Quote lines with the columns Can ship on and Why</h3>
 <div class="row">
 <div class="col-12 col-md-6">
-<p style="color:#4a5263;font-size:13px;margin:8px 0 4px 0;">Odoo 18 Community</p>
-<img src="01_quote_dates_and_reasons_ce.png" alt="Quote lines with the columns Can ship on and Why (Community)" style="width:100%;height:auto;border:1px solid #d9dce3;border-radius:6px;"/>
+<p style="color:#4a5263; font-size:13px; margin:8px 0 4px 0">Odoo 18 Community</p>
+<img class="w-100" src="01_quote_dates_and_reasons_ce.png" alt="Quote lines with the columns Can ship on and Why (Community)" style="border:1px solid #d9dce3; border-radius:6px"/>
 </div>
 <div class="col-12 col-md-6">
-<p style="color:#4a5263;font-size:13px;margin:8px 0 4px 0;">Odoo 18 Enterprise</p>
-<img src="01_quote_dates_and_reasons_ee.png" alt="Quote lines with the columns Can ship on and Why (Enterprise)" style="width:100%;height:auto;border:1px solid #d9dce3;border-radius:6px;"/>
+<p style="color:#4a5263; font-size:13px; margin:8px 0 4px 0">Odoo 18 Enterprise</p>
+<img class="w-100" src="01_quote_dates_and_reasons_ee.png" alt="Quote lines with the columns Can ship on and Why (Enterprise)" style="border:1px solid #d9dce3; border-radius:6px"/>
 </div>
 </div>
-<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;font-weight:600;line-height:1.2;color:#141821;font-size:19px;margin:24px 0 8px 0;">Warning on a quote whose lines promise an earlier date than is realistic</h3>
+<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-weight:600; color:#141821; font-size:19px; margin:24px 0 8px 0">Warning on a quote whose lines promise an earlier date than is realistic</h3>
 <div class="row">
 <div class="col-12 col-md-6">
-<p style="color:#4a5263;font-size:13px;margin:8px 0 4px 0;">Odoo 18 Community</p>
-<img src="02_lead_time_warning_ce.png" alt="Warning on a quote whose lines promise an earlier date than is realistic (Community)" style="width:100%;height:auto;border:1px solid #d9dce3;border-radius:6px;"/>
+<p style="color:#4a5263; font-size:13px; margin:8px 0 4px 0">Odoo 18 Community</p>
+<img class="w-100" src="02_lead_time_warning_ce.png" alt="Warning on a quote whose lines promise an earlier date than is realistic (Community)" style="border:1px solid #d9dce3; border-radius:6px"/>
 </div>
 <div class="col-12 col-md-6">
-<p style="color:#4a5263;font-size:13px;margin:8px 0 4px 0;">Odoo 18 Enterprise</p>
-<img src="02_lead_time_warning_ee.png" alt="Warning on a quote whose lines promise an earlier date than is realistic (Enterprise)" style="width:100%;height:auto;border:1px solid #d9dce3;border-radius:6px;"/>
+<p style="color:#4a5263; font-size:13px; margin:8px 0 4px 0">Odoo 18 Enterprise</p>
+<img class="w-100" src="02_lead_time_warning_ee.png" alt="Warning on a quote whose lines promise an earlier date than is realistic (Enterprise)" style="border:1px solid #d9dce3; border-radius:6px"/>
 </div>
 </div>
-<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;font-weight:600;line-height:1.2;color:#141821;font-size:19px;margin:24px 0 8px 0;">Quote after pressing Use realistic dates, with the Lead Time column shown</h3>
+<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-weight:600; color:#141821; font-size:19px; margin:24px 0 8px 0">Quote after pressing Use realistic dates, with the Lead Time column shown</h3>
 <div class="row">
 <div class="col-12 col-md-6">
-<p style="color:#4a5263;font-size:13px;margin:8px 0 4px 0;">Odoo 18 Community</p>
-<img src="03_use_realistic_dates_ce.png" alt="Quote after pressing Use realistic dates, with the Lead Time column shown (Community)" style="width:100%;height:auto;border:1px solid #d9dce3;border-radius:6px;"/>
+<p style="color:#4a5263; font-size:13px; margin:8px 0 4px 0">Odoo 18 Community</p>
+<img class="w-100" src="03_use_realistic_dates_ce.png" alt="Quote after pressing Use realistic dates, with the Lead Time column shown (Community)" style="border:1px solid #d9dce3; border-radius:6px"/>
 </div>
 <div class="col-12 col-md-6">
-<p style="color:#4a5263;font-size:13px;margin:8px 0 4px 0;">Odoo 18 Enterprise</p>
-<img src="03_use_realistic_dates_ee.png" alt="Quote after pressing Use realistic dates, with the Lead Time column shown (Enterprise)" style="width:100%;height:auto;border:1px solid #d9dce3;border-radius:6px;"/>
+<p style="color:#4a5263; font-size:13px; margin:8px 0 4px 0">Odoo 18 Enterprise</p>
+<img class="w-100" src="03_use_realistic_dates_ee.png" alt="Quote after pressing Use realistic dates, with the Lead Time column shown (Enterprise)" style="border:1px solid #d9dce3; border-radius:6px"/>
 </div>
 </div>
-<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;font-weight:600;line-height:1.2;color:#141821;font-size:19px;margin:24px 0 8px 0;">Warning that the Delivery Date of the quote is too early</h3>
+<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-weight:600; color:#141821; font-size:19px; margin:24px 0 8px 0">Warning that the Delivery Date of the quote is too early</h3>
 <div class="row">
 <div class="col-12 col-md-6">
-<p style="color:#4a5263;font-size:13px;margin:8px 0 4px 0;">Odoo 18 Community</p>
-<img src="04_delivery_date_warning_ce.png" alt="Warning that the Delivery Date of the quote is too early (Community)" style="width:100%;height:auto;border:1px solid #d9dce3;border-radius:6px;"/>
+<p style="color:#4a5263; font-size:13px; margin:8px 0 4px 0">Odoo 18 Community</p>
+<img class="w-100" src="04_delivery_date_warning_ce.png" alt="Warning that the Delivery Date of the quote is too early (Community)" style="border:1px solid #d9dce3; border-radius:6px"/>
 </div>
 <div class="col-12 col-md-6">
-<p style="color:#4a5263;font-size:13px;margin:8px 0 4px 0;">Odoo 18 Enterprise</p>
-<img src="04_delivery_date_warning_ee.png" alt="Warning that the Delivery Date of the quote is too early (Enterprise)" style="width:100%;height:auto;border:1px solid #d9dce3;border-radius:6px;"/>
+<p style="color:#4a5263; font-size:13px; margin:8px 0 4px 0">Odoo 18 Enterprise</p>
+<img class="w-100" src="04_delivery_date_warning_ee.png" alt="Warning that the Delivery Date of the quote is too early (Enterprise)" style="border:1px solid #d9dce3; border-radius:6px"/>
 </div>
 </div>
-<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;font-weight:600;line-height:1.2;color:#141821;font-size:19px;margin:24px 0 8px 0;">Inventory setting Extra Safety Days for Promise Dates</h3>
+<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-weight:600; color:#141821; font-size:19px; margin:24px 0 8px 0">Inventory setting Extra Safety Days for Promise Dates</h3>
 <div class="row">
 <div class="col-12 col-md-6">
-<p style="color:#4a5263;font-size:13px;margin:8px 0 4px 0;">Odoo 18 Community</p>
-<img src="05_safety_days_setting_ce.png" alt="Inventory setting Extra Safety Days for Promise Dates (Community)" style="width:100%;height:auto;border:1px solid #d9dce3;border-radius:6px;"/>
+<p style="color:#4a5263; font-size:13px; margin:8px 0 4px 0">Odoo 18 Community</p>
+<img class="w-100" src="05_safety_days_setting_ce.png" alt="Inventory setting Extra Safety Days for Promise Dates (Community)" style="border:1px solid #d9dce3; border-radius:6px"/>
 </div>
 <div class="col-12 col-md-6">
-<p style="color:#4a5263;font-size:13px;margin:8px 0 4px 0;">Odoo 18 Enterprise</p>
-<img src="05_safety_days_setting_ee.png" alt="Inventory setting Extra Safety Days for Promise Dates (Enterprise)" style="width:100%;height:auto;border:1px solid #d9dce3;border-radius:6px;"/>
+<p style="color:#4a5263; font-size:13px; margin:8px 0 4px 0">Odoo 18 Enterprise</p>
+<img class="w-100" src="05_safety_days_setting_ee.png" alt="Inventory setting Extra Safety Days for Promise Dates (Enterprise)" style="border:1px solid #d9dce3; border-radius:6px"/>
 </div>
 </div>
-<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;font-weight:600;line-height:1.2;color:#141821;font-size:19px;margin:24px 0 8px 0;">Delivery of a confirmed order, scheduled on the realistic date</h3>
+<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-weight:600; color:#141821; font-size:19px; margin:24px 0 8px 0">Delivery of a confirmed order, scheduled on the realistic date</h3>
 <div class="row">
 <div class="col-12 col-md-6">
-<p style="color:#4a5263;font-size:13px;margin:8px 0 4px 0;">Odoo 18 Community</p>
-<img src="06_confirmed_delivery_ce.png" alt="Delivery of a confirmed order, scheduled on the realistic date (Community)" style="width:100%;height:auto;border:1px solid #d9dce3;border-radius:6px;"/>
+<p style="color:#4a5263; font-size:13px; margin:8px 0 4px 0">Odoo 18 Community</p>
+<img class="w-100" src="06_confirmed_delivery_ce.png" alt="Delivery of a confirmed order, scheduled on the realistic date (Community)" style="border:1px solid #d9dce3; border-radius:6px"/>
 </div>
 <div class="col-12 col-md-6">
-<p style="color:#4a5263;font-size:13px;margin:8px 0 4px 0;">Odoo 18 Enterprise</p>
-<img src="06_confirmed_delivery_ee.png" alt="Delivery of a confirmed order, scheduled on the realistic date (Enterprise)" style="width:100%;height:auto;border:1px solid #d9dce3;border-radius:6px;"/>
+<p style="color:#4a5263; font-size:13px; margin:8px 0 4px 0">Odoo 18 Enterprise</p>
+<img class="w-100" src="06_confirmed_delivery_ee.png" alt="Delivery of a confirmed order, scheduled on the realistic date (Enterprise)" style="border:1px solid #d9dce3; border-radius:6px"/>
 </div>
 </div>
-<h2 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;font-weight:600;line-height:1.2;color:#141821;font-size:26px;margin:48px 0 16px 0;padding-top:24px;border-top:1px solid #d9dce3;">Good to know</h2>
-<ul style="color:#4a5263;font-size:16px;line-height:1.6;margin:0 0 12px 0;padding-left:20px;">
-  <li style="margin-bottom:6px;">"Can ship on" is the day the goods can leave the warehouse. Transport time is not included.</li>
-  <li style="margin-bottom:6px;">Dates are calendar days. Weekends and holidays are not skipped.</li>
-  <li style="margin-bottom:6px;">Manufactured products get a date only from stock or incoming goods, never from a vendor lead time. Their components are not checked.</li>
-  <li style="margin-bottom:6px;">Stock in other warehouses is not used.</li>
-  <li style="margin-bottom:6px;">Customers do not see the dates or reasons. Printed quotes and the portal show only the Delivery Date, as before.</li>
-  <li style="margin-bottom:6px;">Only confirmed orders hold stock. Two open quotes can show the same goods.</li>
-  <li style="margin-bottom:6px;">Dates are shown on quotes only. A confirmed order is never changed by the module.</li>
-  <li style="margin-bottom:6px;">The module does not change how Odoo calculates lead times. The button writes the Lead Time of the line and replaces the number that was there.</li>
-  <li style="margin-bottom:6px;">Keep vendor lead times and Expected Arrival dates correct. The result can only be as good as these.</li>
+<h2 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-weight:600; color:#141821; font-size:26px; margin:48px 0 16px 0; padding-top:24px; border-top:1px solid #d9dce3">Good to know</h2>
+<ul style="color:#4a5263; font-size:16px; margin:0 0 12px 0; padding-left:20px">
+  <li style="margin-bottom:6px">"Can ship on" is the day the goods can leave the warehouse. Transport time is not included.</li>
+  <li style="margin-bottom:6px">Dates are calendar days. Weekends and holidays are not skipped.</li>
+  <li style="margin-bottom:6px">Manufactured products get a date only from stock or incoming goods, never from a vendor lead time. Their components are not checked.</li>
+  <li style="margin-bottom:6px">Stock in other warehouses is not used.</li>
+  <li style="margin-bottom:6px">Customers do not see the dates or reasons. Printed quotes and the portal show only the Delivery Date, as before.</li>
+  <li style="margin-bottom:6px">Only confirmed orders hold stock. Two open quotes can show the same goods.</li>
+  <li style="margin-bottom:6px">Dates are shown on quotes only. A confirmed order is never changed by the module.</li>
+  <li style="margin-bottom:6px">The module does not change how Odoo calculates lead times. The button writes the Lead Time of the line and replaces the number that was there.</li>
+  <li style="margin-bottom:6px">Keep vendor lead times and Expected Arrival dates correct. The result can only be as good as these.</li>
 </ul>
-<h2 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;font-weight:600;line-height:1.2;color:#141821;font-size:26px;margin:48px 0 16px 0;padding-top:24px;border-top:1px solid #d9dce3;">Set up in three steps</h2>
-<ol style="color:#4a5263;font-size:16px;line-height:1.6;margin:0 0 12px 0;padding-left:20px;">
-  <li style="margin-bottom:6px;">Install <b>Realistic Promise Dates</b>. It needs the free apps Sales, Inventory and Purchase. Installing changes no Lead Time and no date.</li>
-  <li style="margin-bottom:6px;">On your products, tick "Track Inventory" and add the vendor with its Delivery Lead Time.</li>
-  <li style="margin-bottom:6px;">Optional: set Extra Safety Days for Promise Dates in Inventory, Configuration, Settings, Advanced Scheduling.</li>
+<h2 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-weight:600; color:#141821; font-size:26px; margin:48px 0 16px 0; padding-top:24px; border-top:1px solid #d9dce3">Set up in three steps</h2>
+<ol style="color:#4a5263; font-size:16px; margin:0 0 12px 0; padding-left:20px">
+  <li style="margin-bottom:6px">Install <b>Realistic Promise Dates</b>. It needs the free apps Sales, Inventory and Purchase. Installing changes no Lead Time and no date.</li>
+  <li style="margin-bottom:6px">On your products, tick "Track Inventory" and add the vendor with its Delivery Lead Time.</li>
+  <li style="margin-bottom:6px">Optional: set Extra Safety Days for Promise Dates in Inventory, Configuration, Settings, Advanced Scheduling.</li>
 </ol>
-<p style="color:#4a5263;font-size:13px;margin:8px 0 4px 0;">Odoo 18 Community</p>
-<img src="05_safety_days_setting_ce.png" alt="Inventory setting Extra Safety Days for Promise Dates (Community)" style="width:100%;height:auto;border:1px solid #d9dce3;border-radius:6px;"/>
-<h2 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;font-weight:600;line-height:1.2;color:#141821;font-size:26px;margin:48px 0 16px 0;padding-top:24px;border-top:1px solid #d9dce3;">Questions and answers</h2>
-<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;font-weight:600;line-height:1.2;color:#141821;font-size:19px;margin:24px 0 8px 0;">Does it change my dates by itself?</h3>
-<p style="color:#4a5263;font-size:16px;line-height:1.6;margin:0 0 12px 0;">No. The columns only show information. Lead Times change when you press "Use realistic dates" or type them.</p>
-<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;font-weight:600;line-height:1.2;color:#141821;font-size:19px;margin:24px 0 8px 0;">I typed my own number of days. Is it kept?</h3>
-<p style="color:#4a5263;font-size:16px;line-height:1.6;margin:0 0 12px 0;">Yes, until someone presses the button. The button replaces it on every line that has a date.</p>
-<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;font-weight:600;line-height:1.2;color:#141821;font-size:19px;margin:24px 0 8px 0;">Why is a date empty?</h3>
-<p style="color:#4a5263;font-size:16px;line-height:1.6;margin:0 0 12px 0;">The module does not guess. "Why" says what is missing, for example "No supply known" or "Vendor time is not set".</p>
-<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;font-weight:600;line-height:1.2;color:#141821;font-size:19px;margin:24px 0 8px 0;">I put the vendor's 20 days into Customer Lead Time. What happens?</h3>
-<p style="color:#4a5263;font-size:16px;line-height:1.6;margin:0 0 12px 0;">The module does not add that number to its result. The button replaces it. If part of it was handling time, enter it as safety days.</p>
-<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;font-weight:600;line-height:1.2;color:#141821;font-size:19px;margin:24px 0 8px 0;">Can it block an order?</h3>
-<p style="color:#4a5263;font-size:16px;line-height:1.6;margin:0 0 12px 0;">No. It shows warnings and leaves the decision to you.</p>
-<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;font-weight:600;line-height:1.2;color:#141821;font-size:19px;margin:24px 0 8px 0;">What happens when I uninstall it?</h3>
-<p style="color:#4a5263;font-size:16px;line-height:1.6;margin:0 0 12px 0;">The columns, button, warnings and setting disappear. Lead Times that were filled in stay.</p>
-<h2 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif;font-weight:600;line-height:1.2;color:#141821;font-size:26px;margin:48px 0 16px 0;padding-top:24px;border-top:1px solid #d9dce3;">About</h2>
-<p style="color:#4a5263;font-size:16px;line-height:1.6;margin:0 0 12px 0;">Made by Daniel Widjojo, danielwidjojo.dev. Odoo implementation, custom development and training, Odoo 12 to 19, Community and Enterprise.</p>
-<p style="color:#4a5263;font-size:16px;line-height:1.6;margin:0 0 12px 0;">Free help with a problem in this module by email: <a href="mailto:hello@danielwidjojo.dev" style="color:#1d4ed8;">hello@danielwidjojo.dev</a></p>
-<p style="color:#4a5263;font-size:16px;line-height:1.6;margin:0 0 12px 0;">Need something like this for your company? Write to me.</p>
+<p style="color:#4a5263; font-size:13px; margin:8px 0 4px 0">Odoo 18 Community</p>
+<img class="w-100" src="05_safety_days_setting_ce.png" alt="Inventory setting Extra Safety Days for Promise Dates (Community)" style="border:1px solid #d9dce3; border-radius:6px"/>
+<h2 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-weight:600; color:#141821; font-size:26px; margin:48px 0 16px 0; padding-top:24px; border-top:1px solid #d9dce3">Questions and answers</h2>
+<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-weight:600; color:#141821; font-size:19px; margin:24px 0 8px 0">Does it change my dates by itself?</h3>
+<p style="color:#4a5263; font-size:16px; margin:0 0 12px 0">No. The columns only show information. Lead Times change when you press "Use realistic dates" or type them.</p>
+<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-weight:600; color:#141821; font-size:19px; margin:24px 0 8px 0">I typed my own number of days. Is it kept?</h3>
+<p style="color:#4a5263; font-size:16px; margin:0 0 12px 0">Yes, until someone presses the button. The button replaces it on every line that has a date.</p>
+<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-weight:600; color:#141821; font-size:19px; margin:24px 0 8px 0">Why is a date empty?</h3>
+<p style="color:#4a5263; font-size:16px; margin:0 0 12px 0">The module does not guess. "Why" says what is missing, for example "No supply known" or "Vendor time is not set".</p>
+<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-weight:600; color:#141821; font-size:19px; margin:24px 0 8px 0">I put the vendor's 20 days into Customer Lead Time. What happens?</h3>
+<p style="color:#4a5263; font-size:16px; margin:0 0 12px 0">The module does not add that number to its result. The button replaces it. If part of it was handling time, enter it as safety days.</p>
+<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-weight:600; color:#141821; font-size:19px; margin:24px 0 8px 0">Can it block an order?</h3>
+<p style="color:#4a5263; font-size:16px; margin:0 0 12px 0">No. It shows warnings and leaves the decision to you.</p>
+<h3 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-weight:600; color:#141821; font-size:19px; margin:24px 0 8px 0">What happens when I uninstall it?</h3>
+<p style="color:#4a5263; font-size:16px; margin:0 0 12px 0">The columns, button, warnings and setting disappear. Lead Times that were filled in stay.</p>
+<h2 style="font-family:'IBM Plex Sans Condensed','IBM Plex Sans','Segoe UI',Roboto,Arial,sans-serif; font-weight:600; color:#141821; font-size:26px; margin:48px 0 16px 0; padding-top:24px; border-top:1px solid #d9dce3">About</h2>
+<p style="color:#4a5263; font-size:16px; margin:0 0 12px 0">Free help with a problem in this module by email: <a href="mailto:hello@danielwidjojo.dev" style="color:#1d4ed8">hello@danielwidjojo.dev</a></p>
+<p style="color:#4a5263; font-size:16px; margin:0 0 12px 0">Need something like this for your company? Write to me.</p>
 </div>
